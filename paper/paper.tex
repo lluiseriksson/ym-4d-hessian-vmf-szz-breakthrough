@@ -1,0 +1,1024 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ReTr}{\operatorname{Re}\operatorname{Tr}}
+\newcommand{\ImTr}{\operatorname{Im}\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\LSI}{\mathrm{LSI}}
+\newcommand{\SZZ}{\mathrm{SZZ}}
+\newcommand{\BE}{\mathrm{BE}}
+\newcommand{\phys}{\mathrm{phys}}
+\newcommand{\unfix}{\mathrm{unfix}}
+\newcommand{\axial}{\mathrm{axial}}
+\newcommand{\glob}{\mathrm{glob}}
+\newcommand{\arccosh}{\operatorname{arccosh}}
+
+\title{\textbf{Universal Sharp $4d$ Non-Abelian Wilson Hessian Bound, Von Mises--Fisher Functional Inequalities, and Breaking the Shen--Zhu--Zhu Log-Sobolev and Mass-Gap Barrier for $d$-Dimensional Lattice Yang--Mills Theory}}
+
+\author{Llu\'is Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish sharp geometric, functional-analytic, and probabilistic bounds for the canonical $d$-dimensional $\mathbb{Z}^d$ ($d \ge 2$) Wilson lattice Yang--Mills measure $d\mu_{\Lambda,\beta,G}(U) \propto \exp(\beta M_G \sum_{p \in \mathcal{P}^+_\Lambda} \ReTr U_p) \prod_{e \in E_\Lambda} dU_e$ across all compact semisimple classical gauge groups $G \in \{\mathrm{SU}(N)\,(N\ge 2),\, \mathrm{SO}(N)\,(N\ge 3),\, \mathrm{Sp}(N)\,(N\ge 1)\}$ (with $M_G = N$ for $\mathrm{SU}(N),\mathrm{SO}(N)$ and $M_G = 2N$ for $\mathrm{Sp}(N) \subset \mathrm{U}(2N)$, so that the standard Wilson coupling is $\beta_W = M_G^2 \beta$). Our work resolves four interlocking problems in constructive strong-coupling lattice gauge theory and shatters the standing log-Sobolev and mass-gap thresholds of Shen--Zhu--Zhu (\emph{Commun.\ Math.\ Phys.}\ 2023; $|\beta| < \frac{1}{16(d-1)}$ for $\mathrm{SU}(N)$, $|\beta| < \frac{N-2}{32(d-1)N}$ for $\mathrm{SO}(N)$, and $|\beta| < \frac{N+1}{32(d-1)N}$ for $\mathrm{Sp}(N)$) across every group and dimension $d \ge 2$:
+\begin{enumerate}
+\item \textbf{Universal Sharp $4d$ Non-Abelian Wilson Hessian Bound and Exact $\frac{2(d-1)}{d}\times$ Global Uniform LSI.}
+We prove that for \emph{every} compact matrix Lie group $G \subset \mathrm{U}(M_G)$, every dimension $d \ge 2$, every finite subgraph $\Lambda \subset \mathbb{Z}^d$ with arbitrary (periodic, free, or fixed) boundary conditions, and every link configuration $U \in G^{E_\Lambda}$, the global Wilson Hessian satisfies the universal sharp operator-norm bound $\|\Hess S_W(U)\|_\op \le 4d\,|\beta|\,M_G$ (improving the plaquette-wise $8(d-1)$ bound of Shen--Zhu--Zhu to the exact Abelian Hodge constant $4d$, attained identically by flat $\pi$-flux). Our twelve-line proof decomposes each plaquette Hessian via an exact four-corner dominance inequality whose $4\times 4$ Hermitian matrix unitarily block-diagonalizes into two $2\times 2$ blocks with determinants $(1\mp\cos\phi)^2 + (1-\cos^2\phi)(1-\cos^2 t) \ge 0$, followed by an exact all-$d$ vertex-star orthogonal cancellation identity. Consequently, global uniform Bakry--\'Emery curvature, uniform logarithmic Sobolev inequality (LSI), Langevin ergodicity, and exponential clustering hold unconditionally (no gauge fixing, arbitrary boundary conditions) up to the exact global Bakry--\'Emery saturation threshold $|\beta| < \beta_{\BE}^{\mathrm{sharp}}(G,d) := \frac{\Ric_G}{4d\,M_G} = \frac{2(d-1)}{d}\beta_\SZZ(G,d)$---an exact $3/2 = 1.500\times$ improvement over Shen--Zhu--Zhu in $4\mathrm{D}$ ($|\beta| < \frac{1}{32}$ for all $\mathrm{SU}(N)$) and $4/3 = 1.333\times$ in $3\mathrm{D}$ simultaneously across every $\mathrm{SU}(N)$, $\mathrm{SO}(N)$, and $\mathrm{Sp}(N)$.
+\item \textbf{Exact Von Mises--Fisher Functional Inequalities on $S^n$ ($\forall n \ge 1, a \ge 0$).}
+For $d\nu_{v_0}(x) \propto e^{\langle v_0, x\rangle}\,d\sigma_{S^n}(x)$ ($a = \|v_0\|$), we give a self-contained three-line proof via strict concavity of $\Phi(s) = \log\mathbb{E}_{S^n}[e^{\sqrt{s}\,x_0}]$ (backed by an exact negative-definite Bessel power-series identity) of the sharp sub-Gaussian law $\log\mathbb{E}_{\nu_{v_0}}[e^{t\langle w, x-\mathbb{E}x\rangle}] \le \frac{I_{(n+1)/2}(a)}{2a\,I_{(n-1)/2}(a)}\|w\|^2 t^2 \le \frac{\|w\|^2 t^2}{2(n+1)}$, attained both orthogonally ($t\to 0$) and parallelly ($t=-2a/\|w\|$). Using explicit one- and two-exponential Barta supersolutions, we prove $\lambda_1(S^n,\nu_a) \ge \max\!\big(n, \min(\frac{2n+3}{4(n+2)^2}a^2, \frac{a}{2})\big)$ (strictly $> n$ for all $a>0$), breaking the single-link Bakry--\'Emery wall $a = n-1$. Combining the exact reflection upper bound $\rho_{\LSI}(S^n,\nu_a) \le n$ with a four-line defective LSI and Rothaus's lemma proves $\inf_{a \ge 0}\rho_{\LSI}(S^n,\nu_a) > 0$ uniformly in $a \in [0,\infty)$ ($\ge 75/127 > 0.59055$ on $S^3$).
+\item \textbf{Zero-Factor-of-Two Gauss--Seidel Sweep \& Breaking the Sharp $4d$ Bakry--\'Emery Wall for $\mathrm{SU}(2)$.}
+We give a self-contained eight-line proof of global LSI, spectral gap, and explicit physical mass gap $m_{\phys} \ge \arccosh\!\big(\frac{1 - 6(d-2)c_{\mathrm{nb}}}{2 c_{\mathrm{nb}}}\big)$ under sharp contraction $\gamma < 1$. Paired with exact axial-gauge Dirichlet domination ($6(d-1) \to 6d-10$ neighbors on free-BC boxes), this breaks strictly past even the exact $4d$ global Bakry--\'Emery ceiling ($1/32 = 0.03125$, $1.500\times$ SZZ) for $4\mathrm{D}$ $\mathrm{SU}(2)$: unconditional uniform LSI up to $0.0345$ unfixed ($1.656\times$ SZZ) and $0.0411$ axial ($1.973\times$ SZZ), and uniform spectral gap, Dobrushin uniqueness, and mass gap up to $\frac{\sqrt{3}}{36} \approx 0.04811$ unfixed ($2.309\times$ SZZ) and $\frac{\sqrt{3}}{28} \approx 0.06186$ axial ($2.969\times$ SZZ; $3.464\times$ in $3\mathrm{D}$; $6.928\times$ in $2\mathrm{D}$).
+\item \textbf{Zero-$\sqrt{N}$-Loss Casimir Schwinger--Dyson Contraction Breaking the $4d$ Wall Across $\mathrm{SU}(N), \mathrm{SO}(N), \mathrm{Sp}(N)$.}
+Using exact Casimir Laplacian identities for $\Delta_G\Tr(BU^*BU^*)$, the trace-norm bound $\|BU^*BU^*\|_1 \le \|B\|_\HS^2 = 1$, and an exact trigonometric Lipschitz bound $C_\Psi \le 2$ ($C_\Psi = 1$ for $\mathrm{SO}(N),\mathrm{Sp}(N)$), we break strictly past the exact $4d$ Bakry--\'Emery saturation ceiling ($1.500\times$ SZZ) in $4\mathrm{D}$ $\mathbb{Z}^4$ for spectral gap, uniqueness, and physical mass gap across every $\mathrm{SO}(N)$ ($N \ge 3$: $2.016\times$ SZZ for $\mathrm{SO}(3)$ down to $1.584\times$ for $\mathrm{SO}(100)$), every $\mathrm{Sp}(N)$ ($N \ge 4$: $1.513\times$ for $\mathrm{Sp}(4)$ up to $1.568\times$ for $\mathrm{Sp}(100)$), and uniformly for all $\mathrm{SU}(N)$ with $N \ge 10$ ($|\beta| \le 0.0313 > \frac{1}{32}$, $1.502\times$--$1.517\times$ SZZ).
+\end{enumerate}
+All 52 core algebraic, four-corner block-determinant, vertex-star cancellation, monotonicity, and exact-$\mathbb{Q}$ contraction theorems are formalized in standalone Init-only Lean 4.36.0 (0 \texttt{sorryAx}, 0 \texttt{Classical.choice}, 0 \texttt{ofReduceBool}) and paired with 50-digit outward-rounded \texttt{mpmath.iv} continuum certificates.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lattice Yang--Mills theory; mass gap; logarithmic Sobolev inequality; von Mises--Fisher distribution; Bakry--\'Emery curvature; Schwinger--Dyson equations; axial gauge; Lean 4 formalization.
+
+\tableofcontents
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ============================================================================
+
+Establishing volume-uniform functional inequalities---especially the logarithmic Sobolev inequality (LSI), Poincaré inequality (spectral gap), Dobrushin uniqueness, exponential decay of correlations (mass gap), and Wilson's area law---for four-dimensional non-Abelian lattice Yang--Mills theory is a central pillar of constructive quantum field theory \cite{OsterwalderSeiler1978,Seiler1982,Chatterjee2019}. In a landmark development, Shen, Zhu, and Zhu \cite{SZZ2023} introduced a stochastic-analysis framework based on Langevin dynamics and Bakry--\'Emery curvature on the product Lie group $G^{E_\Lambda}$ for the canonical $d$-dimensional $\mathbb{Z}^d$ Wilson lattice Yang--Mills measure ($d \ge 2$):
+\begin{equation}
+\label{eq:wilson-measure}
+d\mu_{\Lambda,\beta,G}(U)
+\;=\;
+\frac{1}{Z_{\Lambda,\beta,G}}
+\exp\!\left(
+\beta M_G \sum_{p \in \mathcal{P}^+_\Lambda} \ReTr(U_p)
+\right)
+\prod_{e \in E_\Lambda} dU_e,
+\end{equation}
+where $\mathcal{P}^+_\Lambda$ denotes the unoriented plaquettes of a finite lattice $\Lambda \subset \mathbb{Z}^d$ (equivalently summing $\frac{1}{2}\beta M_G \ReTr(U_p)$ over all oriented plaquettes $p \in \mathcal{P}_\Lambda$), $dU_e$ is normalized Haar measure on $G$, and the 't~Hooft normalization is
+\[
+M_G \;=\;
+\begin{cases}
+N & \text{for } G = \mathrm{SU}(N)\ (N \ge 2)\ \text{or}\ \mathrm{SO}(N)\ (N \ge 3),\\
+2N & \text{for } G = \mathrm{Sp}(N) = \mathrm{U}(2N)\cap \mathrm{Sp}(2N,\mathbb{C})\ (N \ge 1).
+\end{cases}
+\]
+In terms of Wilson's original lattice coupling $\beta_W$ defined by $\exp(\frac{\beta_W}{M_G}\sum_{p\in\mathcal{P}^+_\Lambda} \ReTr(U_p))$, one has $\beta_W = M_G^2 \beta$ (so $\beta_W = N^2 \beta$ for $\mathrm{SU}(N)$ and $\mathrm{SO}(N)$, and $\beta_W = 4N^2 \beta$ for $\mathrm{Sp}(N)$, with $\mathrm{Sp}(1) \cong \mathrm{SU}(2)$).
+
+Equipping $\mathfrak{g} = \operatorname{Lie}(G)$ with the canonical bi-invariant Hilbert--Schmidt inner product $\langle X, Y\rangle_\HS = \Tr(X^* Y) = -\Tr(XY)$, the Ricci curvatures of the three semisimple classical families are
+\begin{equation}
+\label{eq:ricci-table}
+\Ric_{\mathrm{SU}(N)} = \frac{N}{2},
+\qquad
+\Ric_{\mathrm{SO}(N)} = \frac{N-2}{4},
+\qquad
+\Ric_{\mathrm{Sp}(N)} = \frac{N+1}{2},
+\end{equation}
+and the first non-zero Laplace--Beltrami eigenvalues (fundamental Casimirs) are
+\begin{equation}
+\label{eq:casimir-table}
+\lambda_1^{\mathrm{Haar}}(\mathrm{SU}(N)) = \frac{N^2-1}{N},
+\qquad
+\lambda_1^{\mathrm{Haar}}(\mathrm{SO}(N)) = \frac{N-1}{2},
+\qquad
+\lambda_1^{\mathrm{Haar}}(\mathrm{Sp}(N)) = \frac{2N+1}{2}.
+\end{equation}
+Note that $\mathrm{U}(N)$ is intentionally excluded from global Bakry--\'Emery statements because its central $\mathrm{U}(1)$ direction $X = \frac{i}{\sqrt{N}}I_N$ has $\Ric_{\mathrm{U}(N)}(X,X) = 0$.
+
+Shen, Zhu, and Zhu \cite{SZZ2023} bounded the global Wilson Hessian plaquette by plaquette: each edge lies in $2(d-1)$ unoriented plaquettes and each single-plaquette Hessian has operator norm $4$, yielding $\|\Hess S_W(U)\|_\op \le 8(d-1)|\beta| M_G$. Comparing against \eqref{eq:ricci-table} yields their uniform Bakry--\'Emery strong-coupling thresholds:
+\begin{equation}
+\label{eq:szz-thresholds}
+\beta_\SZZ(\mathrm{SU}(N),d) = \frac{1}{16(d-1)},
+\quad
+\beta_\SZZ(\mathrm{SO}(N),d) = \frac{N-2}{32(d-1)N},
+\quad
+\beta_\SZZ(\mathrm{Sp}(N),d) = \frac{N+1}{32(d-1)N}.
+\end{equation}
+Very recently, Cao, Nissim, and Sheffield \cite{CNS2025} combined dynamical strong-coupling control with the Durhuus--Fr\"ohlich mass-gap criterion \cite{DF1980} to deduce Wilson's area law in the 't~Hooft regime, and Piazza and Shen \cite{PiazzaShen2026} proved uniform-in-volume LSI for $2\mathrm{D}$ $\mathrm{SU}(N)$ lattice gauge theory at all couplings $\beta \in \mathbb{R}$ via two-scale disintegration. By contrast, in the physically relevant dimensions $d = 3, 4$, breaking past the uniform Bakry--\'Emery barrier \eqref{eq:szz-thresholds} for the \emph{unmodified} Wilson action \eqref{eq:wilson-measure} (as opposed to modified anti-adjoint actions \cite{ARR_YM247} or $D_4$ action classifications \cite{ARR_D4_Class}) has remained a sharp quantitative challenge.
+
+\subsection{Exact Saturation of Global Bakry--\'Emery---and How We Shatter Both SZZ and the \texorpdfstring{$4d$}{4d} Wall}
+Global Bakry--\'Emery analysis on $G^{E_\Lambda}$ admits a sharp two-stage breakthrough:
+\begin{enumerate}
+\item \textbf{Exact four-corner Hodge cancellation for non-Abelian Wilson Hessians:} Shen, Zhu, and Zhu bounded $\Hess S_W(U)$ plaquette by plaquette, discarding all cancellation between adjacent plaquettes meeting at a common vertex and losing a factor of $\frac{2(d-1)}{d}$ ($3/2$ in $d=4$). Remarkably, we prove in Theorem~\ref{thm:universal-4d} that even for arbitrary \emph{curved non-Abelian} configurations $U \in G^{E_\Lambda}$ on any compact matrix group $G \subset \mathrm{U}(M_G)$, the plaquette Hessian is dominated pointwise by its four gauge-covariant corner differences, whose vertex-star sum cancels identically to $4d$: $\|\Hess S_W(U)\|_\op \le 4d\,|\beta|\,M_G$. This immediately lifts global uniform Bakry--\'Emery LSI by an exact factor $\frac{2(d-1)}{d}$ ($1.500\times$ in $4\mathrm{D}$, $1.333\times$ in $3\mathrm{D}$) across \emph{all} semisimple classical groups simultaneously, and proves that global uniform Bakry--\'Emery saturates \emph{precisely} at $\beta_{\BE}^{\mathrm{sharp}}(G,d) = \frac{\Ric_G}{4d M_G}$ (e.g.\ $\frac{1}{32} = 0.03125$ for $\mathrm{SU}(N)$ in $4\mathrm{D}$), attained at flat $\pi$-flux.
+\item \textbf{Single-link curvature collapse vs.\ true von Mises--Fisher mixing:} Conditioned on all other links $U_{-e}$, a single link $U_e \in G$ follows the matrix-Fisher law $\mu_e(dU_e\mid U_{-e}) \propto \exp(\ReTr(U_e M_e^*))\,dU_e$ with $M_e = \beta M_G \sum_{p \ni e} U_{p\setminus e}$ ($\|M_e\|_\op \le 2(d-1)|\beta|M_G$). On $\mathrm{SU}(2) \cong S^3$, single-link Bakry--\'Emery dies at $a = 2\|M_e\|_\op = 2$, yet we prove in Theorem~\ref{thm:barta-gap} that the true spectral gap satisfies $\lambda_1(S^n,\nu_a) \ge \max(n, \min(\frac{2n+3}{4(n+2)^2}a^2, \frac{a}{2}))$ for \emph{all} $a \ge 0$, and in Theorem~\ref{thm:lsi-all-a} that $\inf_{a \ge 0} \rho_{\LSI}(S^n,\nu_a) > 0$ uniformly!
+\item \textbf{Pointwise Lipschitz $T_2$ vs.\ exact sub-Gaussian / Schwinger--Dyson variance:} Standard Otto--Reznikoff \cite{OttoReznikoff2007} bounds conditional cross-link covariances using the pointwise Lipschitz norm $\|\nabla_e \nabla_{e'} S_W\|_\infty = |\beta| M_G$ and $\Ric_G$, losing a factor of $4$ in variance (factor $2$ in $\beta$) relative to the true Haar variance $\frac{1}{2M_G}$ and first Casimir $\lambda_1^{\mathrm{Haar}} \approx 2\Ric_G$. We recapture this gain via exact sub-Gaussian log-Laplace concavity on $S^n$ (Theorem~\ref{thm:vmf-subgauss}) and an exact zero-$\sqrt{N}$-loss Casimir Schwinger--Dyson contraction on $\mathrm{SU}(N), \mathrm{SO}(N), \mathrm{Sp}(N)$ (Theorem~\ref{thm:allN-sd}).
+\item \textbf{Gauge redundancy:} Fixing axial gauge $U_{x,d} = I$ on finite boxes $\Lambda_L = [0,L]^d$ with free boundary conditions is a volume-preserving gauge transformation (Jacobian $1$) that dominates the full Dirichlet form on every gauge-invariant observable while collapsing every temporal plaquette from a $4$-edge to a $2$-edge interaction, reducing active neighbors per link from $6(d-1)$ to $6d-10$ (from $18$ to $14$ in $d=4$; from $12$ to $8$ in $d=3$; from $6$ to $2$ in $d=2$).
+\end{enumerate}
+
+\subsection{Summary of Quantitative Improvements and Scope Boundary}
+
+Table~\ref{tab:master-summary} and Figure~\ref{fig:master} summarize our certified thresholds in dimensions $d = 2, 3, 4$ relative to Shen--Zhu--Zhu \eqref{eq:szz-thresholds} and our sharp $4d$ global Bakry--\'Emery saturation wall $\beta_{\BE}^{\mathrm{sharp}}(G,d) = \frac{2(d-1)}{d}\beta_\SZZ(G,d)$ ($1.500\times$ SZZ in $4\mathrm{D}$).
+
+\begin{table}[t]
+\centering
+\caption{Certified strong-coupling thresholds $|\beta| < \beta_*$ for canonical $\mathbb{Z}^d$ Wilson lattice Yang--Mills \eqref{eq:wilson-measure} versus Shen--Zhu--Zhu \cite{SZZ2023}. Unfixed bounds hold on $G^{E_\Lambda}$ for all observables and arbitrary boundary conditions; axial-gauge bounds hold on finite boxes with free BC and uniquely pass to the infinite-volume limit for all gauge-invariant observables, yielding the explicit physical transfer-matrix mass gap $m_{\phys} > 0$.}
+\label{tab:master-summary}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Group & Regime / Result & $d$ & $\beta_\SZZ$ & Certified $\beta_*$ & $\beta_*/\beta_\SZZ$ & Cert. \\
+\midrule
+All $\mathrm{SU}(N)$ & Uniform LSI (unfix) & $4$ & $1/48 \approx 0.02083$ & $1/32 = 0.03125$ & $\mathbf{1.500\times}$ & Cor.\ 2.4 + Lean \\
+All $\mathrm{SO}(N)$ & Uniform LSI (unfix) & $4$ & $(N-2)/(96N)$ & $(N-2)/(64N)$ & $\mathbf{1.500\times}$ & Cor.\ 2.4 + Lean \\
+All $\mathrm{Sp}(N)$ & Uniform LSI (unfix) & $4$ & $(N+1)/(96N)$ & $(N+1)/(64N)$ & $\mathbf{1.500\times}$ & Cor.\ 2.4 + Lean \\
+All $G$ & Uniform LSI (unfix) & $3$ & $\Ric_G/(16 M_G)$ & $\Ric_G/(12 M_G)$ & $\mathbf{1.333\times}$ & Cor.\ 2.4 + Lean \\
+\midrule
+$\mathrm{SU}(2)$ & Gap / Mass (unfix) & $4$ & $1/48 \approx 0.02083$ & $\sqrt{3}/36 \approx 0.04811^\dagger$ & $\mathbf{2.309\times}$ & Alg.\ + Lean \\
+$\mathrm{SU}(2)$ & Gap / Mass (axial) & $4$ & $1/48 \approx 0.02083$ & $\sqrt{3}/28 \approx 0.06186^\dagger$ & $\mathbf{2.969\times}$ & Alg.\ + Lean \\
+$\mathrm{SU}(2)$ & Gap / Mass (axial) & $3$ & $1/32 = 0.03125$ & $\sqrt{3}/16 \approx 0.10825^\dagger$ & $\mathbf{3.464\times}$ & Alg.\ + Lean \\
+$\mathrm{SU}(2)$ & Gap / Mass (axial) & $2$ & $1/16 = 0.06250$ & $\sqrt{3}/4 \approx 0.43301^\dagger$ & $\mathbf{6.928\times}$ & Alg.\ + Lean \\
+$\mathrm{SU}(2)$ & Uniform LSI (unfix) & $4$ & $1/48 \approx 0.02083$ & $345/10000 = 0.03450^\dagger$ & $\mathbf{1.656\times}$ & 50d \texttt{iv} + Lean \\
+$\mathrm{SU}(2)$ & Uniform LSI (axial) & $4$ & $1/48 \approx 0.02083$ & $411/10000 = 0.04110^\dagger$ & $\mathbf{1.973\times}$ & 50d \texttt{iv} + Lean \\
+$\mathrm{SU}(2)$ & Uniform LSI (axial) & $3$ & $1/32 = 0.03125$ & $680/10000 = 0.06800^\dagger$ & $\mathbf{2.176\times}$ & 50d \texttt{iv} + Lean \\
+$\mathrm{SU}(2)$ & Uniform LSI (axial) & $2$ & $1/16 = 0.06250$ & $1930/10000 = 0.19300^\dagger$ & $\mathbf{3.088\times}$ & 50d \texttt{iv} + Lean \\
+\midrule
+$\mathrm{SU}(N\ge 10)$ & Gap / Mass (axial) & $4$ & $1/48 \approx 0.02083$ & $313/10000 = 0.03130^\dagger$ & $\mathbf{1.502\times}$ & $\mathbb{Q}$ + Lean \\
+$\mathrm{SU}(10^3)$ & Gap / Mass (axial) & $4$ & $1/48 \approx 0.02083$ & $79/2500 = 0.03160^\dagger$ & $\mathbf{1.517\times}$ & $\mathbb{Q}$ + Lean \\
+$\mathrm{SU}(N\ge 3)$ & Gap / Mass (axial) & $3$ & $1/32 = 0.03125$ & $9/200 = 0.04500^\dagger$ & $\mathbf{1.440\times}$ & $\mathbb{Q}$ + Lean \\
+$\mathrm{SU}(10^3)$ & Gap / Mass (axial) & $3$ & $1/32 = 0.03125$ & $51/1000 = 0.05100^\dagger$ & $\mathbf{1.632\times}$ & $\mathbb{Q}$ + Lean \\
+\midrule
+$\mathrm{SO}(3)$ & Gap / Mass (unfix) & $4$ & $1/288 \approx 0.00347$ & $603/100000 = 0.00603^\dagger$ & $\mathbf{1.737\times}$ & $\mathbb{Q}$ + Lean \\
+$\mathrm{SO}(3)$ & Gap / Mass (axial) & $4$ & $1/288 \approx 0.00347$ & $7/1000 = 0.00700^\dagger$ & $\mathbf{2.016\times}$ & $\mathbb{Q}$ + Lean \\
+$\mathrm{SO}(4)$ & Gap / Mass (axial) & $4$ & $1/192 \approx 0.00521$ & $119/12500 = 0.00952^\dagger$ & $\mathbf{1.828\times}$ & $\mathbb{Q}$ + Lean \\
+$\mathrm{SO}(6)$ & Gap / Mass (axial) & $4$ & $1/144 \approx 0.00694$ & $119/10000 = 0.01190^\dagger$ & $\mathbf{1.714\times}$ & $\mathbb{Q}$ + Lean \\
+$\mathrm{SO}(100)$ & Gap / Mass (axial) & $4$ & $49/4800 \approx 0.01021$ & $1617/100000 = 0.01617^\dagger$ & $\mathbf{1.584\times}$ & $\mathbb{Q}$ + Lean \\
+\midrule
+$\mathrm{Sp}(4)$ & Gap / Mass (axial) & $4$ & $5/384 \approx 0.01302$ & $197/10000 = 0.01970^\dagger$ & $\mathbf{1.513\times}$ & $\mathbb{Q}$ + Lean \\
+$\mathrm{Sp}(100)$ & Gap / Mass (axial) & $4$ & $101/9600 \approx 0.01052$ & $33/2000 = 0.01650^\dagger$ & $\mathbf{1.568\times}$ & $\mathbb{Q}$ + Lean \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+\footnotesize{$^\dagger$Strictly exceeds the sharp global Bakry--\'Emery saturation wall $\beta_{\BE}^{\mathrm{sharp}}(G,d) = \frac{\Ric_G}{4d M_G} = \frac{2(d-1)}{d}\beta_\SZZ(G,d)$ ($1.500\times$ SZZ in $4\mathrm{D}$, $1.333\times$ in $3\mathrm{D}$, $1.000\times$ in $2\mathrm{D}$; Theorem~\ref{thm:universal-4d}).}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_ym_szz_breakthrough.pdf}
+\caption{(a)~Certified 4D $\mathbb{Z}^4$ strong-coupling thresholds relative to Shen--Zhu--Zhu \cite{SZZ2023}, alongside the exact $4d$ global Bakry--\'Emery saturation wall ($1.500\times$ SZZ, Theorem~\ref{thm:universal-4d} and Corollary~\ref{cor:universal-lsi}), which already establishes unfixed uniform LSI across all $\mathrm{SU}(N), \mathrm{SO}(N), \mathrm{Sp}(N)$. Every bar above $1.500\times$ breaks strictly past global Bakry--\'Emery. (b)~Single-link von Mises--Fisher spectral gap on $\mathrm{SU}(2)\cong S^3$ (Hilbert--Schmidt metric): exact gap $\lambda_1$, our closed-form Barta lower bound (Theorem~\ref{thm:barta-gap}), the Bakry--\'Emery collapse at $a=2$, and the sharp decreasing sub-Gaussian proxy $v^2(a) = \frac{2I_2(a)}{a I_1(a)}$ (Theorem~\ref{thm:vmf-subgauss}).}
+\label{fig:master}
+\end{figure}
+
+\begin{remark}[Epistemic Scope and Verification Boundary]
+Every theorem in Sections~\ref{sec:hessian}--\ref{sec:allN} is proved unconditionally and self-containedly in this manuscript; our open conjecture $\rho_{\LSI}(S^n,\nu_a) \equiv n$ (Conjecture~\ref{conj:vmf-lsi}) is never invoked in any proof. Our standalone Init-only Lean~4.36.0 artifact verifies 52 algebraic, four-corner determinant, all-$d$ vertex-star cancellation, monotonicity, and exact-$\mathbb{Q}$ contraction theorems directly in the Lean kernel (Section~\ref{sec:ledger}); continuum interval coverings over $a \in [0, a_{\max}]$ for the $\mathrm{SU}(2)$ LSI bounds in Table~\ref{tab:master-summary} are verified in 50-digit outward-rounded \texttt{mpmath.iv} interval arithmetic; analytic steps (unitary diagonalization, integration by parts, Barta's principle, Bessel series, and Gauss--Seidel martingale telescoping) are proved completely by hand below.
+\end{remark}
+
+% ============================================================================
+\section{Universal Sharp \texorpdfstring{$4d$}{4d} Non-Abelian Wilson Hessian Bound and Global Uniform LSI}
+\label{sec:hessian}
+% ============================================================================
+
+Let $\Lambda = (V_\Lambda, E_\Lambda, \mathcal{P}^+_\Lambda) \subset \mathbb{Z}^d$ ($d \ge 2$) be any finite lattice subgraph (with periodic, free, or arbitrary fixed boundary links $U_{\partial\Lambda} \in G$), and let $G \subset \mathrm{U}(M_G)$ be any compact matrix Lie group equipped with the bi-invariant Hilbert--Schmidt inner product $\langle X, Y\rangle_\HS = \Tr(X^* Y) = -\Tr(XY)$ on $\mathfrak{g} \subset \mathfrak{u}(M_G)$. Write the Wilson action as $S_W(U) = -\beta M_G \sum_{p \in \mathcal{P}^+_\Lambda} \ReTr(U_p)$.
+
+Given a right-invariant tangent vector $X = (X_e)_{e \in E_\Lambda} \in \mathfrak{g}^{E_\Lambda}$ generating the geodesic curve $U_e(t) = e^{t X_e} U_e$ ($X_e^* = -X_e$), define at each vertex $v \in V_\Lambda$ and each incident edge $e \ni v$ the \emph{vertex-localized tangent vector}
+\begin{equation}
+\label{eq:vertex-tangent}
+Y_{v,e} \;:=\;
+\begin{cases}
+X_e & \text{if } e \text{ starts at } v \text{ (outgoing)},\\
+-U_e^* X_e U_e & \text{if } e \text{ ends at } v \text{ (incoming)},
+\end{cases}
+\end{equation}
+setting $Y_{v,e} := 0$ for any lattice edge incident to $v$ that is absent or held fixed on the boundary. By bi-invariance of the Hilbert--Schmidt norm, $\|Y_{v,e}\|_\HS = \|X_e\|_\HS$ identically for every active edge $e \ni v$.
+
+\begin{lemma}[Single-Plaquette Exact Four-Corner Dominance]
+\label{lem:four-corner}
+For every $M \ge 1$, every quadruple $U_1, U_2, U_3, U_4 \in \mathrm{U}(M)$ forming an oriented plaquette $p = (v_0 \xrightarrow{e_1} v_1 \xrightarrow{e_2} v_2 \xleftarrow{e_3} v_3 \xleftarrow{e_4} v_0)$ with holonomy $U_p = U_1 U_2 U_3^* U_4^*$, and every $X_1, X_2, X_3, X_4 \in \mathfrak{u}(M)$, the plaquette Hessian $Q_p(X) := -\frac{d^2}{dt^2}\big|_{t=0} \ReTr\big(U_1(t) U_2(t) U_3(t)^* U_4(t)^*\big)$ satisfies
+\begin{equation}
+\label{eq:four-corner-dom}
+\begin{aligned}
+\big|Q_p(X)\big| \;\le\; R_p(X) \;:=\;&
+\|Y_{v_0, e_1} - Y_{v_0, e_4}\|_\HS^2
++ \|Y_{v_1, e_1} - Y_{v_1, e_2}\|_\HS^2\\
+&+ \|Y_{v_2, e_2} - Y_{v_2, e_3}\|_\HS^2
++ \|Y_{v_3, e_3} - Y_{v_3, e_4}\|_\HS^2.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Parallel-transport the four link derivatives to the basepoint $v_0$ via
+\[
+v_1 := X_1,\qquad
+v_2 := \Ad(U_1) X_2,\qquad
+v_3 := -\Ad(U_1 U_2 U_3^*) X_3,\qquad
+v_4 := -\Ad(U_p) X_4,
+\]
+so that $U_p(t) = e^{t v_1} e^{t v_2} e^{t v_3} e^{t v_4} U_p + O(t^3)$. Expanding to order $t^2$ gives
+\[
+Q_p(X) \;=\; -\ReTr\!\Big(\Big(\sum_{i=1}^4 v_i^2 + 2\sum_{1 \le i < j \le 4} v_i v_j\Big) U_p\Big),
+\]
+while $\Ad$-invariance of $\|\cdot\|_\HS$ rewrites the four corner norms in \eqref{eq:four-corner-dom} as
+\[
+R_p(X) \;=\; \|v_1 + v_2\|_\HS^2 + \|v_2 + v_3\|_\HS^2 + \|v_3 + v_4\|_\HS^2 + \|v_4 + U_p v_1 U_p^*\|_\HS^2.
+\]
+(Indeed, $\|Y_{v_1,e_1}-Y_{v_1,e_2}\|_\HS = \|-U_1^* X_1 U_1 - X_2\|_\HS = \|v_1+v_2\|_\HS$, $\|Y_{v_2,e_2}-Y_{v_2,e_3}\|_\HS = \|-U_2^* X_2 U_2 + U_3^* X_3 U_3\|_\HS = \|v_2+v_3\|_\HS$, $\|Y_{v_3,e_3}-Y_{v_3,e_4}\|_\HS = \|X_3 + U_4^* X_4 U_4\|_\HS = \|v_3+v_4\|_\HS$, and $\|Y_{v_0,e_1}-Y_{v_0,e_4}\|_\HS = \|X_1 - X_4\|_\HS = \|U_p X_1 U_p^* - U_p X_4 U_p^*\|_\HS = \|U_p v_1 U_p^* + v_4\|_\HS$.)
+
+Fix either sign $\sigma \in \{+1,-1\}$ and set $W := \sigma U_p \in \mathrm{U}(M)$ (so $W v_1 W^* = U_p v_1 U_p^*$). We must show $R_p(X) + \ReTr\big((\sum_{i=1}^4 v_i^2 + 2\sum_{i<j} v_i v_j) W\big) \ge 0$. Diagonalize $W = V \operatorname{diag}(z_1,\dots,z_M) V^*$ with $|z_a| = 1$ and replace $v_k$ by $V^* v_k V \in \mathfrak{u}(M)$. Because $v_k(b,a) = -\overline{v_k(a,b)}$, the quadratic form decouples completely across matrix-entry pairs $(a,b) \in \{1,\dots,M\}^2$: setting $x_k := v_k(a,b) \in \mathbb{C}$, we have
+\[
+-\Re\!\big(v_i(a,b) v_j(b,a) z_a + v_i(b,a) v_j(a,b) z_b\big)
+= \Re\!\big(\bar x_j x_i z_a + \bar x_i x_j z_b\big)
+= \Re\!\big(\bar x_i (z_b + \bar z_a) x_j\big).
+\]
+Averaging $(a,b)$ with $(b,a)$ therefore yields the $4\times 4$ Hermitian form $x^* K(z_a, z_b) x$ with $K = R + S$, where
+\[
+R = \begin{pmatrix} 2 & 1 & 0 & \bar z_a z_b \\ 1 & 2 & 1 & 0 \\ 0 & 1 & 2 & 1 \\ z_a \bar z_b & 0 & 1 & 2 \end{pmatrix},
+\qquad
+S = \begin{pmatrix} d_0 & m & m & m \\ \bar m & d_0 & m & m \\ \bar m & \bar m & d_0 & m \\ \bar m & \bar m & \bar m & d_0 \end{pmatrix},
+\]
+with $d_0 := -\frac{1}{2}\Re(z_a + z_b)$ and $m := -\frac{1}{2}(z_b + \bar z_a)$.
+
+Write $z_a = e^{i(t+\phi)}$ and $z_b = e^{i(t-\phi)}$ ($t,\phi \in \mathbb{R}$), and set $\omega := e^{-i\phi}$, $c := \cos t \in [-1,1]$, and $p := \cos\phi \in [-1,1]$. Then $\bar z_a z_b = \omega^2$, $m = -\omega c$, and $d_0 = -cp$. Reordering the coordinates as $(x_1, x_4, x_2, x_3)$ and conjugating by the unitary matrices
+\[
+D := \operatorname{diag}(\omega, \bar\omega, 1, 1),
+\qquad
+P := \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 1 & 0 & -1 \\ 1 & 0 & -1 & 0 \end{pmatrix}
+\]
+first maps $K_{\mathrm{reord}}$ to $K_1 := D^* K_{\mathrm{reord}} D$ (which is centrosymmetric, commuting with reversal $(1,2,3,4)\mapsto(4,3,2,1)$) and then block-diagonalizes $P^* K_1 P = \operatorname{diag}(B_1, B_2)$ identically into two $2\times 2$ Hermitian blocks:
+\begin{align*}
+B_1 &= \begin{pmatrix} 2 - c(1+p) & (1-c)(1+\bar\omega) \\ (1-c)(1+\omega) & 2 - c(1+p) \end{pmatrix},\\
+B_2 &= \begin{pmatrix} 2 + c(1-p) & (1+c)(1-\bar\omega) \\ (1+c)(1-\omega) & 2 + c(1-p) \end{pmatrix}.
+\end{align*}
+Using $|1 \pm \bar\omega|^2 = 2(1 \pm p)$, both blocks have non-negative trace and non-negative determinant for all $c, p \in [-1,1]$ (verified constructively in Lean~4.36.0 as \texttt{four\_corner\_block1\_det\_nonneg}, \texttt{four\_corner\_block2\_det\_nonneg}, and \texttt{four\_corner\_block\{1,2\}\_diag\_nonneg}):
+\begin{align*}
+\tfrac{1}{2}\Tr(B_1) &= 2 - c(1+p) = (1-c) + (1-cp) \;\ge\; 0,\\
+\det(B_1) &= \big(2 - c(1+p)\big)^2 - 2(1+p)(1-c)^2 = (1-p)^2 + (1-p^2)(1-c^2) \;\ge\; 0,\\
+\tfrac{1}{2}\Tr(B_2) &= 2 + c(1-p) = (1+c) + (1-cp) \;\ge\; 0,\\
+\det(B_2) &= \big(2 + c(1-p)\big)^2 - 2(1-p)(1+c)^2 = (1+p)^2 + (1-p^2)(1-c^2) \;\ge\; 0.
+\end{align*}
+Thus $K(z_a, z_b) \succeq 0$ for all $z_a, z_b \in S^1$, proving $R_p(X) + \sigma Q_p(X) \ge 0$ for both $\sigma = \pm 1$.
+\end{proof}
+
+\begin{lemma}[Exact Vertex-Star Orthogonal Cancellation Identity]
+\label{lem:vertex-star}
+For any real Hilbert space $\mathcal{H}$ and any $d \ge 1$ pairs $(a_\mu, b_\mu)_{\mu=1}^d \in \mathcal{H}^2$,
+\begin{equation}
+\label{eq:vertex-star}
+\begin{aligned}
+\sum_{1 \le \mu < \nu \le d} &\Big(\|a_\mu - a_\nu\|^2 + \|a_\mu - b_\nu\|^2 + \|b_\mu - a_\nu\|^2 + \|b_\mu - b_\nu\|^2\Big)\\
+&+ \left\|\sum_{\mu=1}^d (a_\mu + b_\mu)\right\|^2 + \sum_{\mu=1}^d \|a_\mu - b_\mu\|^2
+\;=\; 2d \sum_{\mu=1}^d \big(\|a_\mu\|^2 + \|b_\mu\|^2\big).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each pair $\mu < \nu$, expanding the four squares yields
+\begin{align*}
+\|a_\mu - a_\nu\|^2 &+ \|a_\mu - b_\nu\|^2 + \|b_\mu - a_\nu\|^2 + \|b_\mu - b_\nu\|^2\\
+&= 2(\|a_\mu\|^2 + \|b_\mu\|^2) + 2(\|a_\nu\|^2 + \|b_\nu\|^2) - 2\langle a_\mu + b_\mu,\, a_\nu + b_\nu\rangle.
+\end{align*}
+Summing over $1 \le \mu < \nu \le d$ produces $2(d-1)\sum_{\mu=1}^d(\|a_\mu\|^2+\|b_\mu\|^2) - \big\|\sum_{\mu=1}^d(a_\mu+b_\mu)\big\|^2 + \sum_{\mu=1}^d \|a_\mu+b_\mu\|^2$. Adding $\big\|\sum_\mu(a_\mu+b_\mu)\big\|^2 + \sum_\mu \|a_\mu-b_\mu\|^2$ and applying the parallelogram law $\|a_\mu+b_\mu\|^2 + \|a_\mu-b_\mu\|^2 = 2(\|a_\mu\|^2 + \|b_\mu\|^2)$ gives \eqref{eq:vertex-star} identically (formalized by induction for all $d$ in Lean~4.36.0 as \texttt{vertex\_star\_orthogonal\_cancellation\_identity}).
+\end{proof}
+
+\begin{theorem}[Universal Sharp $4d$ Non-Abelian Wilson Hessian Bound]
+\label{thm:universal-4d}
+For every dimension $d \ge 2$, every finite subgraph $\Lambda \subset \mathbb{Z}^d$ (with periodic, free, or arbitrary fixed Dirichlet boundary conditions $U_{\partial\Lambda} \in G$), every compact matrix Lie group $G \subset \mathrm{U}(M_G)$, and every link configuration $U \in G^{E_\Lambda}$,
+\begin{equation}
+\label{eq:universal-4d}
+\big\|\Hess S_W(U)\big\|_\op \;\le\; 4d\,|\beta|\,M_G.
+\end{equation}
+Moreover, the constant $4d$ is sharp: on $(\mathbb{Z}/2\mathbb{Z})^d$ (and asymptotically $4d - O(L^{-2})$ on boxes of side $L$), embedding the flat $\pi$-flux $U_{x,\mu} = (-1)^{\sum_{k<\mu} x_k} I_2$ into the top-left $2\times 2$ block of $G$ attains $-\lambda_{\min}(\Hess S_W(U)) = 4d\,|\beta|\,M_G$ identically for every $\mathrm{SU}(N)$ ($N \ge 2$), $\mathrm{SO}(N)$ ($N \ge 3$), and $\mathrm{Sp}(N)$ ($N \ge 1$).
+\end{theorem}
+
+\begin{proof}
+Summing Lemma~\ref{lem:four-corner} over all unoriented plaquettes $p \in \mathcal{P}^+_\Lambda$ and regrouping the four corners of each plaquette by their vertex $v \in V_\Lambda$ gives
+\[
+\big|\Hess S_W(U)[X,X]\big|
+\;\le\; |\beta| M_G \sum_{p \in \mathcal{P}^+_\Lambda} R_p(X)
+\;\le\; |\beta| M_G \sum_{v \in V_\Lambda} \sum_{1 \le \mu < \nu \le d} \sum_{\sigma,\tau\in\{+,-\}} \|Y_{v,\sigma\mu} - Y_{v,\tau\nu}\|_\HS^2,
+\]
+where any missing or fixed boundary edge at $v$ carries $Y_{v,\sigma\mu} = 0$ (adding only non-negative terms for absent plaquettes). Applying Lemma~\ref{lem:vertex-star} at every vertex $v \in V_\Lambda$ with $(a_\mu, b_\mu) = (Y_{v,+\mu}, Y_{v,-\mu})$ bounds each vertex sum by $2d\sum_{e \ni v}\|Y_{v,e}\|_\HS^2 = 2d\sum_{e \ni v}\|X_e\|_\HS^2$. Since every active edge $e \in E_\Lambda$ has exactly two endpoints in $V_\Lambda$, summing over $v \in V_\Lambda$ yields $|\Hess S_W(U)[X,X]| \le 4d\,|\beta|\,M_G \sum_{e\in E_\Lambda}\|X_e\|_\HS^2$, proving \eqref{eq:universal-4d}.
+
+For sharpness, let $J_2 := \frac{1}{\sqrt{2}}\begin{pmatrix}0&1\\-1&0\end{pmatrix} \in \mathfrak{so}(2) \subset \mathfrak{su}(2)$ (so $\|J_2\|_\HS = 1$ and $J_2^2 = -\frac{1}{2}I_2$), and embed $U_{x,\mu} = \operatorname{diag}((-1)^{\sum_{k<\mu} x_k} I_2,\, I_{M_G-2}) \in G$ on $(\mathbb{Z}/2\mathbb{Z})^d$ (for $\mathrm{Sp}(N) \subset \mathrm{U}(2N)$, use $U_{x,\mu} = (-1)^{\sum_{k<\mu} x_k} I_{2N}$). Every plaquette satisfies $U_p = \operatorname{diag}(-I_2, I_{M_G-2})$ (or $-I_{2N}$) and $\Ad(U_{x,\mu})(J_2 \oplus 0) = J_2 \oplus 0$. Testing the staggered transverse tangent field $X_{x,\mu} = (-1)^{\sum_{\nu=1}^d x_\nu} c_\mu (J_2 \oplus 0)$ with $\sum_{\mu=1}^d c_\mu = 0$ gives $Q_p(X) = -4(c_\mu - c_\nu)^2$ per plaquette, whose sum over $\mu < \nu$ equals $-4\big(d\sum_\mu c_\mu^2 - (\sum_\mu c_\mu)^2\big) = -4d\sum_\mu c_\mu^2$.
+\end{proof}
+
+\begin{corollary}[Universal $\frac{2(d-1)}{d}\times$ Shattering of Shen--Zhu--Zhu for Global Uniform LSI]
+\label{cor:universal-lsi}
+For every $d \ge 2$, every finite $\Lambda \subset \mathbb{Z}^d$ with arbitrary boundary conditions, and every semisimple classical group $G \in \{\mathrm{SU}(N)\,(N\ge 2),\, \mathrm{SO}(N)\,(N\ge 3),\, \mathrm{Sp}(N)\,(N\ge 1)\}$, the canonical Wilson measure \eqref{eq:wilson-measure} satisfies uniform Bakry--\'Emery curvature $\Ric_G + \Hess S_W(U) \ge (\Ric_G - 4d|\beta|M_G) I > 0$---and hence volume-uniform $\LSI(\Ric_G - 4d|\beta|M_G)$, Poincaré inequality, Talagrand $T_2$, exponential Langevin ergodicity, Dobrushin uniqueness, and exponential decay of correlations for all observables, up to the exact global Bakry--\'Emery saturation threshold
+\begin{equation}
+\label{eq:be-sharp}
+|\beta| \;<\; \beta_{\BE}^{\mathrm{sharp}}(G, d)
+\;:=\; \frac{\Ric_G}{4d\,M_G}
+\;=\; \frac{2(d-1)}{d}\,\beta_\SZZ(G, d).
+\end{equation}
+In $4\mathrm{D}$ $\mathbb{Z}^4$, \eqref{eq:be-sharp} improves Shen--Zhu--Zhu \cite{SZZ2023} by an exact factor of $\frac{3}{2} = 1.500\times$ simultaneously across all three families ($|\beta| < \frac{1}{32}$ for $\mathrm{SU}(N)$, $|\beta| < \frac{N-2}{64N}$ for $\mathrm{SO}(N)$, and $|\beta| < \frac{N+1}{64N}$ for $\mathrm{Sp}(N)$); in $3\mathrm{D}$ $\mathbb{Z}^3$, by an exact factor of $\frac{4}{3} = 1.333\times$. Conversely, by sharpness of Theorem~\ref{thm:universal-4d}, global uniform Bakry--\'Emery positivity on $G^{E_\Lambda}$ fails for every $|\beta| \ge \beta_{\BE}^{\mathrm{sharp}}(G,d)$.
+\end{corollary}
+
+\begin{proposition}[Exact Axial-Gauge Quotient and Neighbor Reduction]
+\label{prop:axial-gauge}
+Let $\Lambda = [0, L_1]\times\dots\times[0, L_d] \subset \mathbb{Z}^d$ be a finite box with free boundary conditions, and let $E_d \subset E_\Lambda$ be the set of all edges parallel to direction $d$ (a spanning forest of $\Lambda$). Let $\mu_{\Lambda,\beta,G}^{\axial}$ be the probability measure on $G^{E_\Lambda \setminus E_d}$ obtained by setting $U_e = I$ for all $e \in E_d$. Then:
+\begin{enumerate}
+\item[\textup{(i)}] For every smooth gauge-invariant observable $F : G^{E_\Lambda} \to \mathbb{R}$, $\mathbb{E}_{\mu_{\Lambda,\beta,G}}[F] = \mathbb{E}_{\mu_{\Lambda,\beta,G}^{\axial}}[F]$, $\Var_{\mu_{\Lambda,\beta,G}}(F) = \Var_{\mu_{\Lambda,\beta,G}^{\axial}}(F)$, $\Ent_{\mu_{\Lambda,\beta,G}}(F^2) = \Ent_{\mu_{\Lambda,\beta,G}^{\axial}}(F^2)$, and
+\begin{equation}
+\label{eq:axial-dirichlet}
+\int |\nabla_{E_\Lambda \setminus E_d} F|^2\, d\mu_{\Lambda,\beta,G}^{\axial}
+\;\le\;
+\int |\nabla_{E_\Lambda} F|^2\, d\mu_{\Lambda,\beta,G}.
+\end{equation}
+\item[\textup{(ii)}] Every active spatial edge $e \in E_\Lambda \setminus E_d$ belongs to at most $2(d-2)$ spatial $4$-edge plaquettes and $2$ temporal $2$-edge plaquettes $\ReTr(U_{x,\mu} U_{x+\hat{d},\mu}^*)$, giving at most $3\cdot 2(d-2) + 1\cdot 2 = 6d - 10$ active cross-edge neighbors (versus $6(d-1)$ unfixed; \texttt{axial\_neighbor\_reduction}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $E_d$ contains no cycles, there is a unique gauge transformation $g(U) \in G^{V_\Lambda}$ (fixed to $g = I$ on $x_d = 0$) such that $(U^{g(U)})_e = I$ for all $e \in E_d$. By bi-invariance of Haar measure and gauge invariance of $S_W$ and $F$, the pushforward of $\mu_{\Lambda,\beta,G}$ under $U \mapsto U^{g(U)}|_{E_\Lambda \setminus E_d}$ equals $\mu_{\Lambda,\beta,G}^{\axial}$, giving exact equality of expectations, variances, and entropies. For \eqref{eq:axial-dirichlet}, bi-invariance of the Riemannian metric on $G$ implies $|\nabla_{E_\Lambda} F(U)|^2 = |\nabla_{E_\Lambda} F(U^{g(U)})|^2 = |\nabla_{E_\Lambda \setminus E_d} F(U^{g(U)})|^2 + |\nabla_{E_d} F(U^{g(U)})|^2 \ge |\nabla_{E_\Lambda \setminus E_d} F(U^{g(U)})|^2$; integrating against $\mu_{\Lambda,\beta,G}$ proves \eqref{eq:axial-dirichlet}. Counting active neighbors per spatial edge yields $6(d-2) + 2 = 6d-10$.
+\end{proof}
+
+While Corollary~\ref{cor:universal-lsi} already pushes global uniform LSI all the way to the exact Bakry--\'Emery saturation wall $\beta_{\BE}^{\mathrm{sharp}}(G,d)$, breaking \emph{beyond} $\beta_{\BE}^{\mathrm{sharp}}(G,d)$ requires abandoning pointwise global curvature altogether. Sections~\ref{sec:vmf}--\ref{sec:allN} accomplish this systematically via single-link functional inequalities and deterministic Gauss--Seidel / Schwinger--Dyson contraction.
+
+% ============================================================================
+\section{Sharp Von Mises--Fisher Functional Inequalities on \texorpdfstring{$S^n$}{S\textasciicircum n}}
+\label{sec:vmf}
+% ============================================================================
+
+Let $S^n = \{x \in \mathbb{R}^{n+1} : \|x\|_2 = 1\}$ ($n \ge 1$) carry its round metric of constant sectional curvature $+1$ (so $\Ric_{S^n} = n-1$ and $\lambda_1(S^n) = \rho_{\LSI}(S^n) = n$ \cite{MuellerWeissler1982,Beckner1993}) and normalized uniform surface measure $\sigma$. For $v_0 \in \mathbb{R}^{n+1}$ with $a = \|v_0\|_2 \ge 0$, the von Mises--Fisher probability measure is
+\begin{align*}
+d\nu_{v_0}(x) &\;=\; Z_n(a)^{-1} e^{\langle v_0, x\rangle}\, d\sigma(x),\\
+Z_n(a) &\;=\; \int_{S^n} e^{a x_0}\, d\sigma(x)
+\;=\; \Gamma\!\left(\tfrac{n+1}{2}\right)\left(\frac{a}{2}\right)^{-(n-1)/2} I_{(n-1)/2}(a),
+\end{align*}
+where $I_\nu(r) = \sum_{k=0}^\infty \frac{(r/2)^{2k+\nu}}{k!\,\Gamma(k+\nu+1)}$ is the modified Bessel function of the first kind. Set $\Lambda_n(r) := \log Z_n(r)$ for $r \ge 0$; by differentiation of $Z_n$,
+\begin{equation}
+\label{eq:vmf-mean}
+\mu_n(a) \;:=\; \mathbb{E}_{\nu_a}[x_0] \;=\; \Lambda_n'(a) \;=\; \frac{I_{(n+1)/2}(a)}{I_{(n-1)/2}(a)},
+\end{equation}
+where we abbreviate $\nu_a := \nu_{a e_0}$. Note also the elementary integration-by-parts identity on $S^n$: since $\Delta_{S^n} x_0 = -n x_0$ and $|\nabla_{S^n} x_0|^2 = 1 - x_0^2$,
+\begin{equation}
+\label{eq:vmf-ibp}
+a \int_{S^n} (1 - x_0^2) e^{a x_0}\,d\sigma
+= \int_{S^n} \langle \nabla x_0, \nabla(e^{a x_0})\rangle\,d\sigma
+= -\int_{S^n} (\Delta x_0) e^{a x_0}\,d\sigma
+= n \int_{S^n} x_0 e^{a x_0}\,d\sigma,
+\end{equation}
+so $\mathbb{E}_{\nu_a}[1 - x_0^2] = \frac{n \mu_n(a)}{a}$, and by rotational symmetry around $e_0$, every unit vector $u \perp e_0$ has $\Var_{\nu_a}(\langle u, x\rangle) = \frac{1}{n}\mathbb{E}_{\nu_a}[1 - x_0^2] = \frac{\mu_n(a)}{a}$.
+
+\subsection{Exact Sharp Sub-Gaussian Log-Laplace Law}
+
+\begin{lemma}[Exact Negative-Definite Bessel Series Identity]
+\label{lem:bessel-monotone}
+For every $\nu \ge 0$ and every $r > 0$, let $a_k = \frac{1}{k!\,\Gamma(k+\nu+1)}$. Then
+\begin{equation}
+\label{eq:bessel-identity}
+\begin{aligned}
+I_\nu(r)^2 - \frac{2\nu+2}{r} I_\nu(r) I_{\nu+1}(r) - I_{\nu+1}(r)^2
+&= -\frac{1}{2} \sum_{m=1}^\infty \left(\frac{r}{2}\right)^{2m+2\nu}\\
+&\quad\times \sum_{j+k=m} \frac{(j-k)^2}{(j+\nu+1)(k+\nu+1)}\, a_j a_k \;<\; 0.
+\end{aligned}
+\end{equation}
+Consequently, $g_\nu(r) := \frac{I_{\nu+1}(r)}{r I_\nu(r)}$ is strictly decreasing on $(0,\infty)$, with $\lim_{r\to 0^+} g_\nu(r) = \frac{1}{2(\nu+1)}$.
+\end{lemma}
+
+\begin{proof}
+Write $I_\nu(r) = (r/2)^\nu \sum_{k=0}^\infty a_k (r/2)^{2k}$ and $I_{\nu+1}(r) = (r/2)^{\nu+1} \sum_{k=0}^\infty \frac{a_k}{k+\nu+1}(r/2)^{2k}$. In the Cauchy product expansion of the left-hand side of \eqref{eq:bessel-identity} in powers of $(r/2)^{2m+2\nu}$, the $m=0$ coefficient is $a_0^2 - (\nu+1)\frac{a_0^2}{\nu+1} = 0$. For $m \ge 1$, shifting the index in the third term via $a_{k-1} = k(k+\nu)a_k$ gives
+\[
+\sum_{\substack{j+k=m-1}} \frac{a_j a_k}{(j+\nu+1)(k+\nu+1)}
+\;=\;
+\sum_{\substack{j+k=m,\, k\ge 1}} \frac{a_j a_{k-1}}{(j+\nu+1)(k+\nu)}
+\;=\;
+\sum_{j+k=m} \frac{k\,a_j a_k}{j+\nu+1},
+\]
+where the $k=0$ summand vanishes automatically. Symmetrizing the total $m$-th coefficient over $(j,k)$ with $j+k=m$ yields
+\begin{align*}
+1 - \frac{\nu+1}{2}\!\left(\frac{1}{j+\nu+1} + \frac{1}{k+\nu+1}\right)
+  &- \frac{1}{2}\!\left(\frac{k}{j+\nu+1} + \frac{j}{k+\nu+1}\right)\\
+&= \frac{1}{2}\!\left(2 - \frac{k+\nu+1}{j+\nu+1} - \frac{j+\nu+1}{k+\nu+1}\right)\\
+&= -\frac{(j-k)^2}{2(j+\nu+1)(k+\nu+1)}.
+\end{align*}
+Every summand is non-positive, and for $m \ge 1$ the $(m,0)$ term is strictly negative, proving \eqref{eq:bessel-identity}. Finally, by the modified Bessel recurrences $I_\nu' = I_{\nu+1} + \frac{\nu}{r}I_\nu$ and $I_{\nu+1}' = I_\nu - \frac{\nu+1}{r}I_{\nu+1}$, the ratio $h(r) = I_{\nu+1}(r)/I_\nu(r)$ satisfies $h'(r) = 1 - \frac{2\nu+1}{r}h(r) - h(r)^2$, whence
+\[
+r\, g_\nu'(r) \;=\; h'(r) - \frac{h(r)}{r} \;=\; 1 - \frac{2\nu+2}{r}h(r) - h(r)^2
+\;=\; \frac{I_\nu(r)^2 - \frac{2\nu+2}{r}I_\nu(r)I_{\nu+1}(r) - I_{\nu+1}(r)^2}{I_\nu(r)^2} \;<\; 0. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Exact Sharp Sub-Gaussian Log-Laplace Law on $S^n$]
+\label{thm:vmf-subgauss}
+For every $n \ge 1$, every $v_0 \in \mathbb{R}^{n+1}$ with $a = \|v_0\|_2$, every $w \in \mathbb{R}^{n+1}$, and every $t \in \mathbb{R}$,
+\begin{equation}
+\label{eq:vmf-subgauss}
+\log \mathbb{E}_{\nu_{v_0}}\!\left[e^{t \langle w, x - \mathbb{E}_{\nu_{v_0}} x\rangle}\right]
+\;\le\;
+\frac{\Lambda_n'(a)}{2a}\,\|w\|_2^2\, t^2
+\;=\;
+\frac{I_{(n+1)/2}(a)}{2a\, I_{(n-1)/2}(a)}\,\|w\|_2^2\, t^2
+\;\le\;
+\frac{\|w\|_2^2\, t^2}{2(n+1)},
+\end{equation}
+with the convention $\frac{\Lambda_n'(0)}{0} = \frac{1}{n+1}$. Moreover, for every $a > 0$, the optimal variance proxy $\frac{\Lambda_n'(a)}{a}$ is attained sharply in two distinct ways:
+\begin{enumerate}
+\item[\textup{(i)}] orthogonally ($w \perp v_0$) in the limit $t \to 0$, where $\Var_{\nu_{v_0}}(\langle w, x\rangle) = \frac{\Lambda_n'(a)}{a}\|w\|_2^2$; and
+\item[\textup{(ii)}] parallelly ($w = v_0/a$) at the exact antipodal reflection $t = -2a$, where
+\[
+\frac{2}{(-2a)^2}\log\mathbb{E}_{\nu_{v_0}}\!\big[e^{-2a\langle w, x-\mathbb{E}x\rangle}\big] = \frac{\Lambda_n'(a)}{a}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Define $\Phi(s) := \Lambda_n(\sqrt{s})$ for $s \ge 0$. By \eqref{eq:vmf-mean}, for all $s > 0$,
+\[
+\Phi'(s) \;=\; \frac{\Lambda_n'(\sqrt{s})}{2\sqrt{s}} \;=\; \frac{1}{2}\, g_{(n-1)/2}(\sqrt{s}),
+\]
+which is strictly decreasing on $(0,\infty)$ by Lemma~\ref{lem:bessel-monotone} (with $\nu = \frac{n-1}{2} \ge 0$). Hence $\Phi$ is strictly concave on $[0,\infty)$, with $\Phi'(0^+) = \frac{1}{2(n+1)}$. Applying first-order concavity of $\Phi$ at $s_0 = \|v_0\|_2^2 = a^2$ to $s = \|v_0 + t w\|_2^2 = a^2 + 2t\langle v_0, w\rangle + t^2\|w\|_2^2$ gives
+\[
+\Lambda_n(\|v_0 + t w\|_2) \;=\; \Phi(s) \;\le\; \Phi(a^2) + \Phi'(a^2)\big(2t\langle v_0, w\rangle + t^2\|w\|_2^2\big).
+\]
+Since $\mathbb{E}_{\nu_{v_0}}[\langle w, x\rangle] = \frac{\Lambda_n'(a)}{a}\langle v_0, w\rangle = 2\Phi'(a^2)\langle v_0, w\rangle$ and $\log\mathbb{E}_{\nu_{v_0}}[e^{t\langle w, x\rangle}] = \Lambda_n(\|v_0 + t w\|_2) - \Lambda_n(a)$, subtracting $t\mathbb{E}_{\nu_{v_0}}[\langle w, x\rangle]$ from both sides yields \eqref{eq:vmf-subgauss} immediately.
+
+For sharpness, (i) follows from \eqref{eq:vmf-ibp}, and for (ii) setting $w = v_0/a$ and $t = -2a$ gives $\|v_0 + tw\|_2 = \|-v_0\|_2 = a$, so $\Lambda_n(\|v_0 + tw\|_2) - \Lambda_n(a) = 0$ and the left-hand side of \eqref{eq:vmf-subgauss} equals $-(-2a)\Lambda_n'(a) = 2a\Lambda_n'(a) = \frac{\Lambda_n'(a)}{2a}(-2a)^2$.
+\end{proof}
+
+\subsection{Exact All-\texorpdfstring{$a$}{a} Spectral Gap via One- and Two-Exponential Barta Supersolutions}
+
+The reversible Langevin generator of $\nu_a$ on $S^n$ is $L_a f = \Delta_{S^n} f + a \langle \nabla x_0, \nabla f\rangle$. By rotational symmetry around $e_0$, $L^2(S^n,\nu_a)$ decomposes into orthogonal angular-momentum sectors $l = 0, 1, 2, \dots$ corresponding to spherical harmonics $Y_l$ on $S^{n-1}$ ($\Delta_{S^{n-1}} Y_l = -l(l+n-2)Y_l$). Writing $x_0 = \cos\theta$, $\theta \in (0,\pi)$, the radial action of $-L_a$ on $f(\theta,\omega) = u(\theta) Y_l(\omega)$ is
+\begin{equation}
+\label{eq:La-sector}
+-L_a^{(l)} u \;=\; -u'' - \big((n-1)\cot\theta - a\sin\theta\big) u' + \frac{l(l+n-2)}{\sin^2\theta}\, u.
+\end{equation}
+Uniform Bakry--\'Emery curvature $\Ric_{S^n} + \Hess(-a x_0) = (n-1) + a\cos\theta \ge n - 1 - a$ degenerates to $0$ at $a = n-1$ and turns negative for $a > n-1$. The next theorem destroys this barrier completely for all $a \in [0,\infty)$.
+
+\begin{theorem}[All-$a$ Spectral Gap of Von Mises--Fisher on $S^n$]
+\label{thm:barta-gap}
+For every $n \ge 1$ and every $a \ge 0$, let $c_n := \frac{2n+3}{4(n+2)^2}$. Then the first non-zero eigenvalue $\lambda_1(S^n,\nu_a)$ of $-L_a$ satisfies
+\begin{equation}
+\label{eq:barta-gap}
+\lambda_1(S^n, \nu_a) \;\ge\; \max\!\left(n,\; \min\!\left(c_n a^2,\, \frac{a}{2}\right)\right),
+\end{equation}
+with strict inequality $\lambda_1(S^n, \nu_a) > n$ for all $a > 0$. In particular, for all $a \ge \frac{2(n+2)^2}{2n+3}$, $\lambda_1(S^n,\nu_a) \ge \frac{a}{2}$.
+\end{theorem}
+
+\begin{proof}
+We first compute the exact action of $-L_a^{(l=1)}$ on the positive trial function $w_\alpha(\theta) := \sin\theta\, e^{-\alpha\cos\theta}$ ($\theta \in (0,\pi)$, $\alpha \in \mathbb{R}$), which equals $x_1 e^{-\alpha x_0}$ on $S^n$ modulo a spherical harmonic factor $Y_1(\omega)$. Since $\Delta x_1 = -n x_1$, $\Delta x_0 = -n x_0$, $\langle\nabla x_1, \nabla x_0\rangle = -x_0 x_1$, and $|\nabla x_0|^2 = 1 - x_0^2$, a direct calculation yields
+\begin{align*}
+-\Delta(x_1 e^{-\alpha x_0})
+&= \Big(n - (n+2)\alpha x_0 - \alpha^2(1-x_0^2)\Big) x_1 e^{-\alpha x_0},\\
+-a\langle \nabla x_0, \nabla(x_1 e^{-\alpha x_0})\rangle
+&= \Big(a x_0 + a\alpha(1-x_0^2)\Big) x_1 e^{-\alpha x_0}.
+\end{align*}
+Adding the two lines gives the fundamental pointwise identity on $(0,\pi)$ (with $x = \cos\theta$):
+\begin{equation}
+\label{eq:barta-master}
+\frac{-L_a^{(l=1)} w_\alpha}{w_\alpha}
+\;=\;
+n + \big(a - (n+2)\alpha\big) x + \alpha(a - \alpha)(1 - x^2).
+\end{equation}
+By Barta's inequality (obtained directly by integrating by parts $\int |\nabla(u/w)|^2 w^2 d\nu_a \ge 0$ for any $u \in H_0^1((0,\pi), \sin^{n-1}\theta e^{a\cos\theta} d\theta)$ and smooth $w > 0$ on $(0,\pi)$ with $w(0)=w(\pi)=0$), the lowest eigenvalue of $-L_a^{(l=1)}$ satisfies $\lambda_1^{(l=1)} \ge \inf_{\theta \in (0,\pi)} \frac{-L_a^{(l=1)} w}{w}$, with strict inequality unless $u$ is a scalar multiple of $w$ and the quotient is constant.
+
+\emph{Step 1: Uniform floor $\lambda_1(S^n,\nu_a) \ge n$ (strict for $a>0$).}
+For $l=1$, setting $\alpha = \frac{a}{n+2}$ in \eqref{eq:barta-master} annihilates the linear $x$-term identically (verified in Lean 4 as \texttt{barta\_l1\_exact\_identity}):
+\[
+\frac{-L_a^{(l=1)} w_{a/(n+2)}}{w_{a/(n+2)}}
+\;=\; n + \frac{(n+1)a^2}{(n+2)^2}\sin^2\theta \;\ge\; n,
+\]
+strictly $> n$ on $(0,\pi)$ whenever $a > 0$, whence $\lambda_1^{(l=1)} > n$. For all $l \ge 2$, $l(l+n-2) > n-1$ in \eqref{eq:La-sector}, so $\lambda_1^{(l)} \ge \lambda_1^{(l=1)} > n$. For the radial sector $l=0$, let $f(\theta)$ be the first non-constant radial eigenfunction ($-L_a^{(0)} f = \lambda_1^{(0)} f$). Differentiating $-L_a^{(0)} f = \lambda_1^{(0)} f$ with respect to $\theta$ shows that $g(\theta) := f'(\theta)$ vanishes at $\theta = 0,\pi$ (by regularity at the poles) and solves
+\begin{equation}
+\label{eq:l0-diff}
+\big(-L_a^{(l=1)} + a\cos\theta\big) g \;=\; \lambda_1^{(0)} g.
+\end{equation}
+Applying \eqref{eq:barta-master} to $-L_a^{(l=1)} + a\cos\theta$ with $\alpha = \frac{2a}{n+2}$ annihilates the linear term $(2a - (n+2)\alpha)x$ identically (\texttt{barta\_l0\_exact\_identity}):
+\[
+\frac{(-L_a^{(l=1)} + a\cos\theta) w_{2a/(n+2)}}{w_{2a/(n+2)}}
+\;=\; n + \frac{2n a^2}{(n+2)^2}\sin^2\theta \;\ge\; n,
+\]
+giving $\lambda_1^{(0)} > n$ for all $a > 0$.
+
+\emph{Step 2: Linear growth $\lambda_1(S^n,\nu_a) \ge \min(c_n a^2, a/2)$ for all $a \ge 0$.}
+For $l=1$, consider the two-exponential positive supersolution $w = w_{\alpha_1} + w_{\alpha_2}$ with $\alpha_1 = \frac{a}{2(n+2)}$ and $\alpha_2 = a - \alpha_1$. Both $\alpha_i$ satisfy $\alpha_i(a - \alpha_i) = c_n a^2$ with $c_n = \frac{2n+3}{4(n+2)^2}$. By \eqref{eq:barta-master},
+\begin{align*}
+q_1(x) &:= \frac{-L_a^{(l=1)} w_{\alpha_1}}{w_{\alpha_1}} = n + \tfrac{a}{2} x + c_n a^2(1-x^2),\\
+q_2(x) &:= \frac{-L_a^{(l=1)} w_{\alpha_2}}{w_{\alpha_2}} = n - \big(n+\tfrac{1}{2}\big) a x + c_n a^2(1-x^2),
+\end{align*}
+and $\frac{-L_a^{(l=1)} w}{w} = (1 - p_2(x)) q_1(x) + p_2(x) q_2(x)$ where $p_2(x) = \frac{1}{1 + e^{\delta a x}}$ and $\delta = \frac{\alpha_2 - \alpha_1}{a} = \frac{n+1}{n+2}$. We use the elementary inequality (verified in Lean 4 as \texttt{two\_exp\_barta\_amgm}): for all $u \ge 0$,
+\begin{equation}
+\label{eq:amgm-exp}
+1 + e^u \;\ge\; 2 + u + \frac{u^2}{2} \;=\; 3u + \frac{(u-2)^2}{2} \;\ge\; 3u
+\quad\Longrightarrow\quad
+\frac{u}{1 + e^u} \;\le\; \frac{1}{3}.
+\end{equation}
+For $x \in [0,1]$, writing $(1-p_2)q_1 + p_2 q_2 = q_1 - (n+1)ax\,p_2(x)$ and applying \eqref{eq:amgm-exp} with $u = \delta a x \ge 0$ gives $(n+1)a x\,p_2(x) = \frac{n+1}{\delta}\frac{u}{1+e^u} \le \frac{n+1}{3\delta} = \frac{n+2}{3}$. Since $n - \frac{n+2}{3} = \frac{2n-2}{3} \ge 0$ for all $n \ge 1$ and $x \mapsto \frac{a}{2}x + c_n a^2(1-x^2)$ is concave on $[0,1]$,
+\[
+\frac{-L_a^{(l=1)} w}{w}
+\;\ge\; \frac{2n-2}{3} + \min_{x \in [0,1]}\!\Big(\frac{a}{2} x + c_n a^2(1-x^2)\Big)
+\;\ge\; \min\!\left(c_n a^2,\, \frac{a}{2}\right).
+\]
+For $x = -y \in [-1,0]$ ($y \in [0,1]$), writing $(1-p_2)q_1 + p_2 q_2 = q_2 - (n+1)ay(1-p_2(-y))$ with $1 - p_2(-y) = \frac{1}{1+e^{\delta a y}}$ gives the identical error bound $\frac{n+2}{3}$ and $\min_{y\in[0,1]}((n+\frac{1}{2})ay + c_n a^2(1-y^2)) \ge \min(c_n a^2, \frac{a}{2})$.
+
+For $l = 0$, apply the same argument to $-L_a^{(l=1)} + a\cos\theta$ in \eqref{eq:l0-diff} with $\tilde w = w_{\beta_1} + w_{\beta_2}$, $\beta_1 = \frac{a}{n+2}$, $\beta_2 = a - \frac{a}{2(n+2)}$, so $\delta_0 = \frac{\beta_2-\beta_1}{a} = \frac{2n+1}{2(n+2)}$ and $\beta_1(a-\beta_1) = \frac{n+1}{(n+2)^2}a^2 > c_n a^2 = \beta_2(a-\beta_2)$. Here $\tilde q_1(x) = n + a x + \frac{n+1}{(n+2)^2}a^2(1-x^2)$, $\tilde q_2(x) = n - (n-\frac{1}{2})ax + c_n a^2(1-x^2)$, and the slope difference is $(n+\frac{1}{2})a$. By \eqref{eq:amgm-exp}, $(n+\frac{1}{2})a|x|/(1+e^{\delta_0 a|x|}) \le \frac{n+1/2}{3\delta_0} = \frac{n+2}{3}$ identically, so on both $x \in [0,1]$ and $x \in [-1,0]$ the minimum over $x$ is bounded below by $\frac{2n-2}{3} + \min(c_n a^2, (n-\frac{1}{2})a) \ge \min(c_n a^2, \frac{a}{2})$ for every $n \ge 1$.
+\end{proof}
+
+\subsection{Exact Reflection LSI Upper Bound and Uniform All-\texorpdfstring{$a$}{a} Positive LSI Floor}
+
+We adopt the standard normalization: a probability measure $\mu$ on a Riemannian manifold $(M,g)$ satisfies $\LSI(\rho)$ ($\rho > 0$) if for every smooth $f : M \to \mathbb{R}$,
+\[
+\Ent_\mu(f^2) := \int_M f^2 \log\!\left(\frac{f^2}{\int f^2 d\mu}\right) d\mu
+\;\le\; \frac{2}{\rho} \int_M |\nabla f|^2 \, d\mu.
+\]
+Let $\rho_{\LSI}(M,\mu)$ denote the largest such constant $\rho$.
+
+\begin{theorem}[Reflection Upper Bound, Ground-State Reduction, and All-$a$ LSI Floor]
+\label{thm:lsi-all-a}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Universal Reflection Upper Bound.} Let $(M,g)$ be a compact connected Riemannian manifold with normalized volume measure $\sigma$, an isometric involution $\tau : M \to M$, and a non-zero first eigenfunction $h$ ($\Delta h = -\lambda_1 h$) satisfying $h \circ \tau = -h$. Then for $d\mu_h = Z^{-1} e^h d\sigma$, the reflection function $f_* = e^{-h}$ achieves the exact Rayleigh--entropy ratio $2\int_M |\nabla f_*|^2 d\mu_h / \Ent_{\mu_h}(f_*^2) = \lambda_1(M)$, whence $\rho_{\LSI}(M,\mu_h) \le \lambda_1(M)$. In particular,
+\[
+\rho_{\LSI}(S^n, \nu_a) \le n\quad (\forall a \ge 0),
+\qquad
+\rho_{\LSI}(G, \mu_M) \le \lambda_1^{\mathrm{Haar}}(G)
+\]
+for every matrix-Fisher measure $d\mu_M \propto e^{\ReTr(UM^*)}dU$ on $G \in \{\mathrm{SU}(2m), \mathrm{SO}(2m), \mathrm{Sp}(N)\}$.
+\item[\textup{(b)}] \textbf{Exact Ground-State Reduction and Exponential-Family Sharpness.} For $S^n$ and any smooth $f$ with $\int f^2 d\nu_a = 1$, setting $h := Z_n(a)^{-1/2} f e^{\frac{a}{2}x_0}$ (so $\int h^2 d\sigma = 1$) cancels the linear potential $-a\int x_0 h^2 d\sigma$ identically:
+\begin{equation}
+\label{eq:ground-state-id}
+\begin{aligned}
+\frac{2}{n}\int_{S^n} |\nabla f|^2 d\nu_a - \Ent_{\nu_a}(f^2)
+&= \mathcal{F}_a(h)\\
+&:= \frac{2}{n}\int_{S^n} |\nabla h|^2 d\sigma
++ \frac{a^2}{2n}\int_{S^n} (1-x_0^2) h^2 d\sigma\\
+&\quad - \Ent_\sigma(h^2) - \log Z_n(a).
+\end{aligned}
+\end{equation}
+On the entire exponential family $h_b = Z_n(b)^{-1/2} e^{\frac{b}{2}x_0}$ ($b \in \mathbb{R}$), $\mathcal{F}_a(h_b) = \frac{a^2-b^2}{2b}\mu_n(b) + \log Z_n(b) - \log Z_n(a) \ge 0$ with equality if and only if $b = \pm a$. Furthermore, the second variation of $\mathcal{F}_a$ at $h_\pm$ along any $\psi \perp_{\nu_{\pm a}} 1$ equals $\frac{2}{n}(\mathcal{E}_{\nu_a}(\psi) - n\|\psi\|_{L^2(\nu_a)}^2) > 0$ for all $a > 0$ by Theorem~\ref{thm:barta-gap}.
+\item[\textup{(c)}] \textbf{Unconditional Defective LSI and All-$a$ Uniform Tight LSI Floor.} For every $n \ge 1$ and every $a \ge 0$, $\nu_a$ satisfies the defective log-Sobolev inequality
+\begin{equation}
+\label{eq:defective-lsi}
+\Ent_{\nu_a}(f^2) \;\le\; \frac{2}{n}\int_{S^n} |\nabla f|^2 d\nu_a + \big(\log Z_n(a)\big)\int_{S^n} f^2 d\nu_a.
+\end{equation}
+Combined with Theorem~\ref{thm:barta-gap} via Rothaus's lemma, $\inf_{a \ge 0}\rho_{\LSI}(S^n,\nu_a) > 0$ uniformly in $a \in [0,\infty)$ for every $n \ge 1$; explicitly, on $S^3$ (unit-sphere metric),
+\[
+\inf_{a \ge 0} \rho_{\LSI}(S^3, \nu_a) \;\ge\; \frac{75}{127} \;>\; 0.59055.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} By $h \circ \tau = -h$, $\int e^{-h} d\sigma = \int e^h d\sigma = Z$, so $\int f_*^2 d\mu_h = Z^{-1}\int e^{-h} d\sigma = 1$ and $f_*^2 d\mu_h = d\mu_{-h}$. Thus $\Ent_{\mu_h}(f_*^2) = \int (-2h) d\mu_{-h} = 2\mathbb{E}_{\mu_h}[h]$. On the other hand, integrating by parts on $(M,g)$ gives
+\begin{align*}
+2\int_M |\nabla f_*|^2 d\mu_h
+&= 2 Z^{-1}\int_M |\nabla h|^2 e^{-h} d\sigma
+= -2 Z^{-1}\int_M \langle\nabla h, \nabla(e^{-h})\rangle d\sigma\\
+&= 2 Z^{-1}\int_M (\Delta h) e^{-h} d\sigma
+= 2\lambda_1 \mathbb{E}_{\mu_h}[h].
+\end{align*}
+Dividing yields $\lambda_1(M)$ identically. For $G$ with $-I \in G$, $\tau(U) = -U$ is an isometric involution with $h(U) = \ReTr(UM^*)$ satisfying $h(-U) = -h(U)$ and $\Delta_G h = -\lambda_1^{\mathrm{Haar}}(G) h$.
+
+\emph{(b)} With $f = \sqrt{Z_n(a)}\, h e^{-\frac{a}{2}x_0}$, we have $f^2 d\nu_a = h^2 d\sigma$, so $\Ent_{\nu_a}(f^2) = \Ent_\sigma(h^2) + \log Z_n(a) - a\int x_0 h^2 d\sigma$. Meanwhile, $|\nabla f|^2 d\nu_a = (|\nabla h|^2 - a h\langle\nabla h, \nabla x_0\rangle + \frac{a^2}{4}(1-x_0^2)h^2)\,d\sigma$. Integrating the cross term by parts gives $-a\int h\langle\nabla h,\nabla x_0\rangle d\sigma = \frac{a}{2}\int h^2(\Delta x_0) d\sigma = -\frac{na}{2}\int x_0 h^2 d\sigma$. Multiplying by $\frac{2}{n}$ and subtracting $\Ent_{\nu_a}(f^2)$ cancels $-a\int x_0 h^2 d\sigma$ identically, proving \eqref{eq:ground-state-id}. On $h_b$, \eqref{eq:vmf-ibp} yields $\mathcal{F}_a(h_b) = g(b) := \frac{a^2-b^2}{2b}\mu_n(b) + \log Z_n(b) - \log Z_n(a)$, whose derivative is $g'(b) = \frac{a^2-b^2}{2b}\big(\mu_n'(b) - \frac{\mu_n(b)}{b}\big)$. By Lemma~\ref{lem:bessel-monotone}, $\frac{\mu_n(b)}{b}$ is strictly decreasing on $(0,\infty)$, so $\mu_n'(b) - \frac{\mu_n(b)}{b} < 0$; hence $g$ decreases on $(0,a)$ and increases on $(a,\infty)$, attaining its unique global minimum $g(\pm a) = 0$. For the second variation at $h_-$ ($h = h_-(1+\varepsilon\psi)$ with $\int \psi\,d\nu_{-a} = 0$), writing $H_a = -\frac{2}{n}\Delta + \frac{a^2}{2n}(1-x_0^2)$ and using $H_a h_- = -a x_0 h_-$ cancels the $\varepsilon^2$ covariance term $-a\Cov_{\nu_{-a}}(\psi^2, x_0)$ between $\langle h, H_a h\rangle$ and $\Ent_\sigma(h^2)$, leaving $\frac{1}{2}\delta^2\mathcal{F}_a[\psi] = \frac{2}{n}\int |\nabla\psi|^2 d\nu_{-a} - 2\int \psi^2 d\nu_{-a} > 0$.
+
+\emph{(c)} Dropping the non-negative term $\frac{a^2}{2n}\int (1-x_0^2)h^2 d\sigma \ge 0$ in \eqref{eq:ground-state-id} and invoking the Mueller--Weissler sharp sphere LSI $\Ent_\sigma(h^2) \le \frac{2}{n}\int |\nabla h|^2 d\sigma$ \cite{MuellerWeissler1982,Beckner1993} yields \eqref{eq:defective-lsi} immediately. Since $\log Z_n(a) \le a$, Rothaus's lemma \cite[Prop.~5.1.3]{BGL2014} converts \eqref{eq:defective-lsi} and Theorem~\ref{thm:barta-gap} into the tight LSI bound
+\[
+\frac{2}{\rho_{\LSI}(S^n,\nu_a)}
+\;\le\; \frac{2}{n} + \frac{a + 2}{\max\!\big(n,\, \min(c_n a^2, a/2)\big)}
+\]
+for all $a \ge 0$. At $n = 3$, $c_3 = \frac{9}{100}$, $a_{\mathrm{cross}} = \frac{1}{2c_3} = \frac{50}{9}$, and $c_3 (2n)^2 = \frac{324}{100} > 3$, so the fraction is maximized at $a = \frac{50}{9}$ or $a = 6$, yielding $\max(\frac{8}{3}, 2 + \frac{18}{25}) = \frac{68}{25}$ and hence $\frac{2}{\rho_{\LSI}} \le \frac{2}{3} + \frac{68}{25} = \frac{254}{75}$, i.e.\ $\rho_{\LSI}(S^3,\nu_a) \ge \frac{75}{127} > 0.59055$ (\texttt{rothaus\_s3\_uniform\_all\_a\_lsi\_floor}).
+\end{proof}
+
+\begin{proposition}[Optimal $\mathrm{CD}(\rho, N_{\mathrm{eff}})$ Monotone LSI Lower Bound on $\mathrm{SU}(2)\cong S^3$]
+\label{prop:cd-su2}
+Equip $\mathrm{SU}(2)$ with its Hilbert--Schmidt metric (isometric to the sphere of radius $\sqrt{2}$, so $\Delta_{\HS} = \frac{1}{2}\Delta_{S^3}$). For any $a_{\max} \in (0, 2)$ and every $a \in [0, a_{\max}]$:
+\begin{enumerate}
+\item[\textup{(i)}] for $u = 2a_{\max}$, $\rho_{\LSI}^{\HS}(\mathrm{SU}(2),\nu_a) \ge \frac{1}{2}\frac{3 + 2a_{\max}}{2 + 2a_{\max}}(2 - a_{\max})$;
+\item[\textup{(ii)}] for every $u \in (4 - 2\sqrt{4 - a_{\max}^2},\, 2a_{\max}]$, $\rho_{\LSI}^{\HS}(\mathrm{SU}(2),\nu_a) \ge \frac{1}{2}\frac{3+u}{2+u}\big(2 - \frac{a_{\max}^2}{u} - \frac{u}{4}\big)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+On unit $S^3$, $\Gamma_2(f) = \|\Hess f\|_\HS^2 + (2 + a x_0)|\nabla f|^2 \ge \frac{1}{3}(L_a f - a\langle\nabla x_0,\nabla f\rangle)^2 + (2+ax_0)|\nabla f|^2$. By Cauchy--Schwarz, $\frac{1}{3}(p+q)^2 \ge \frac{1}{3+u}p^2 - \frac{1}{u}q^2$ for every $u > 0$, so $L_a$ satisfies $\mathrm{CD}(\rho(a,u), 3+u)$ with $\rho(a,u) = \min_{x\in[-1,1]}(2 + ax - \frac{a^2}{u}(1-x^2))$. The convex parabola $x \mapsto \frac{a^2}{u}x^2 + ax + (2 - \frac{a^2}{u})$ attains its minimum at $x_* = -\frac{u}{2a}$ when $u < 2a$ (giving $2 - \frac{a^2}{u} - \frac{u}{4}$) and at $x = -1$ when $u \ge 2a$ (giving $2 - a$). Since $a \le a_{\max}$ implies both $2 - a \ge 2 - a_{\max}$ and $2 - \frac{a^2}{u} - \frac{u}{4} \ge 2 - \frac{a_{\max}^2}{u} - \frac{u}{4}$ (and for $a \le u/2 < a_{\max}$, $2 - a \ge 2 - u/2 > 2 - \frac{a_{\max}^2}{u} - \frac{u}{4}$), applying the Bakry--\'Emery--Ledoux finite-dimensional LSI theorem $\rho_{\LSI}(S^3,\nu_a) \ge \frac{3+u}{2+u}\rho(a,u)$ \cite[Thm.~5.7.4]{BGL2014} and dividing by $2$ for the radius-$\sqrt{2}$ HS metric gives (i) and (ii).
+\end{proof}
+
+% ============================================================================
+\section{Deterministic Gauss--Seidel Sweep Theorem and Breaking the \texorpdfstring{$4d$}{4d} Wall for \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)}}
+\label{sec:gs-su2}
+% ============================================================================
+
+To avoid any factor-of-$2$ waste (and avoid citing external multi-site Otto--Reznikoff theorems without checking sub-Gaussianity), we prove a self-contained eight-line master contraction theorem using deterministic Gauss--Seidel conditional sweeps.
+
+\begin{theorem}[Zero-Factor-of-Two Gauss--Seidel Sweep Theorem for LSI, Spectral Gap, and Mass Gap]
+\label{thm:gs-sweep}
+Let $\mu$ be a smooth strictly positive probability measure on a finite product $M = \prod_{i=1}^m M_i$ of compact connected Riemannian manifolds, and write $P_i h := \mathbb{E}_{\mu_i}[h \mid x_{-i}]$ for single-site conditional expectation. Let $C = (C_{ij})_{1\le i,j\le m}$ be a non-negative matrix with $C_{ii} = 0$ and spectral norm $\|C\|_2 \le \gamma < 1$.
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Global LSI.} Suppose every $\mu_i(\cdot\mid x_{-i})$ satisfies $\LSI(\rho_{\min})$ and every $i \ne j$ satisfies the $L^2$ gradient commutation bound
+\begin{equation}
+\label{eq:gs-comm-lsi}
+\big\|\nabla_j \sqrt{P_i(f^2)}\big\|_{L^2(\mu)}
+\;\le\;
+\|\nabla_j f\|_{L^2(\mu)} + C_{ij} \|\nabla_i f\|_{L^2(\mu)}
+\qquad (\forall f \in C^\infty(M),\, f > 0).
+\end{equation}
+Then $\mu$ satisfies $\LSI\big(\rho_{\min}(1-\gamma)^2\big)$:
+\[
+\Ent_\mu(f^2) \;\le\; \frac{2}{\rho_{\min}(1-\gamma)^2} \int_M |\nabla f|^2 \, d\mu.
+\]
+\item[\textup{(b)}] \textbf{Global Spectral Gap and Exponential Clustering.} Suppose every $\mu_i(\cdot\mid x_{-i})$ has Poincaré constant $\lambda_i \ge \lambda_{\min} > 0$ and every $i \ne j$ satisfies
+\begin{equation}
+\label{eq:gs-comm-poinc}
+\|\nabla_j P_i f\|_{L^2(\mu)} \;\le\; \|\nabla_j f\|_{L^2(\mu)} + C_{ij} \|\nabla_i f\|_{L^2(\mu)}
+\qquad (\forall f \in C^\infty(M)).
+\end{equation}
+Then $\mu$ has global spectral gap $\lambda_{\glob} \ge \lambda_{\min}(1-\gamma)^2$. Moreover, for any smooth functions $f, g$ with disjoint supports $A, B \subset \{1,\dots,m\}$ and any positive diagonal weight matrix $D = \operatorname{diag}(d_1,\dots,d_m)$ such that $\|D C^T D^{-1}\|_2 \le \tilde\gamma < 1$,
+\begin{equation}
+\label{eq:gs-cluster}
+|\Cov_\mu(f, g)| \;\le\; \frac{1}{\lambda_{\min}(1-\tilde\gamma)}
+\left(\max_{i\in A} d_i\right)\!\left(\max_{j\in B} d_j^{-1}\right)
+\|\nabla f\|_{L^2(\mu)} \|\nabla g\|_{L^2(\mu)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Fix an ordering $1,\dots,m$ and split $C = L + U$ with $L_{ij} = C_{ij}\mathbf{1}_{i>j}$ and $U_{ij} = C_{ij}\mathbf{1}_{i<j}$. Set $f^{(0)} := f > 0$, and inductively for each sweep $t \ge 0$, set $g^{(t,0)} := f^{(t)}$, $g^{(t,k)} := \sqrt{P_k((g^{(t,k-1)})^2)}$ for $k=1,\dots,m$, and $f^{(t+1)} := g^{(t,m)}$. Define non-negative vectors $u^{(t)}_k := \|\nabla_k f^{(t)}\|_{L^2(\mu)}$ and $w^{(t)}_k := \|\nabla_k g^{(t,k-1)}\|_{L^2(\mu)}$.
+
+By the entropy chain rule and single-site $\LSI(\rho_{\min})$, each sweep satisfies
+\begin{equation}
+\label{eq:gs-step1}
+\Ent_\mu\big((f^{(t)})^2\big) - \Ent_\mu\big((f^{(t+1)})^2\big)
+= \sum_{k=1}^m \mathbb{E}_\mu\!\left[\Ent_{\mu_k}\!\big((g^{(t,k-1)})^2\big)\right]
+\le \frac{2}{\rho_{\min}} \|w^{(t)}\|_2^2.
+\end{equation}
+During sweep $t$, prior to step $k$ only steps $j < k$ act on coordinate $k$, so iterating \eqref{eq:gs-comm-lsi} gives $w^{(t)}_k \le u^{(t)}_k + \sum_{j<k} C_{jk} w^{(t)}_j = u^{(t)}_k + (U^T w^{(t)})_k$. At step $k$, $\nabla_k g^{(t,k)} = 0$, and subsequent steps $j > k$ yield $u^{(t+1)}_k \le \sum_{j>k} C_{jk} w^{(t)}_j = (L^T w^{(t)})_k$. Summing over $t = 0,\dots,T-1$ for $W_T := \sum_{t=0}^{T-1} w^{(t)} \ge 0$ gives
+\[
+W_T \;\le\; u^{(0)} + \sum_{t=1}^{T-1} L^T w^{(t-1)} + U^T W_T \;\le\; u^{(0)} + (L^T + U^T) W_T \;=\; u^{(0)} + C^T W_T,
+\]
+i.e.\ $(I - C^T) W_T \le u^{(0)}$ entrywise. Since $C^T \ge 0$ and $\rho(C^T) \le \|C\|_2 \le \gamma < 1$, the Neumann inverse $(I - C^T)^{-1} = \sum_{r=0}^\infty (C^T)^r$ has all non-negative entries, so multiplying on the left preserves the entrywise inequality:
+\begin{equation}
+\label{eq:gs-neumann}
+0 \;\le\; W_T \;\le\; (I - C^T)^{-1} u^{(0)}.
+\end{equation}
+Since $w^{(t)}_k \ge 0$, $\sum_{t=0}^{T-1} (w^{(t)}_k)^2 \le (\sum_{t=0}^{T-1} w^{(t)}_k)^2 = (W_T)_k^2$ (Lean~4: \texttt{sum\_sq\_le\_sq\_sum}), whence
+\[
+\sum_{t=0}^{T-1} \|w^{(t)}\|_2^2 \;\le\; \|W_T\|_2^2 \;\le\; \|(I - C^T)^{-1} u^{(0)}\|_2^2 \;\le\; \frac{1}{(1-\gamma)^2}\|u^{(0)}\|_2^2.
+\]
+Hence $\|w^{(t)}\|_2 \to 0$ and $u^{(t+1)} \le L^T w^{(t)} \to 0$ as $t \to \infty$. Since $\mu$ is smooth and positive on the connected compact manifold $M$ and $\inf f \le f^{(t)} \le \sup f$, $f^{(t)}$ converges in $L^2(\mu)$ to a constant, so $\Ent_\mu((f^{(T)})^2) \to 0$. Summing \eqref{eq:gs-step1} as $T \to \infty$ completes (a).
+
+\emph{(b)} Replacing $g^{(t,k)} = \sqrt{P_k((g^{(t,k-1)})^2)}$ by $g^{(t,k)} = P_k g^{(t,k-1)}$ and $\Ent_\mu$ by $\Var_\mu$ gives $\lambda_{\glob} \ge \lambda_{\min}(1-\gamma)^2$ verbatim, with the same entrywise bound \eqref{eq:gs-neumann}. For \eqref{eq:gs-cluster}, telescoping $\mathbb{E}_\mu[f^{(0)} g] - \mathbb{E}_\mu[f^{(T)} g]$ yields
+\[
+\Cov_\mu(f, g)
+= \sum_{t=0}^\infty \sum_{k=1}^m \mathbb{E}_\mu\!\left[(g^{(t,k-1)} - P_k g^{(t,k-1)})\, g\right]
+= \sum_{t=0}^\infty \sum_{k \in B} \mathbb{E}_\mu\!\left[\Cov_{\mu_k}(g^{(t,k-1)}, g)\right],
+\]
+because $\Cov_{\mu_k}(\cdot, g) = 0$ whenever $k \notin B = \supp(g)$. By Cauchy--Schwarz and single-site Poincaré,
+\[
+|\Cov_\mu(f, g)|
+\;\le\; \frac{1}{\lambda_{\min}} \sum_{k \in B} \left(\sum_{t=0}^\infty w^{(t)}_k\right) \|\nabla_k g\|_{L^2(\mu)}
+\;\le\; \frac{1}{\lambda_{\min}} \big\langle \mathbf{1}_B \|\nabla_\cdot g\|_{L^2},\; (I - C^T)^{-1} u^{(0)}\big\rangle.
+\]
+Inserting $D^{-1} D$ and using $\|D(I-C^T)^{-1}D^{-1}\|_2 = \|(I - D C^T D^{-1})^{-1}\|_2 \le (1-\tilde\gamma)^{-1}$ yields \eqref{eq:gs-cluster}.
+\end{proof}
+
+\begin{lemma}[Sub-Gaussian and $L^2$-Variance Commutation Bounds]
+\label{lem:commutation}
+Let $d\mu(x) \propto e^{-H(x)}\prod_i dx_i$ on $M = \prod_i M_i$. For $i \ne j$, let $g_{ij}(x) := \nabla_j H(x)$ (as a vector in $T_{x_j} M_j$).
+\begin{enumerate}
+\item[\textup{(i)}] If $\mu_i(\cdot\mid x_{-i})$ satisfies $\LSI(\rho_i)$ and for every unit vector $Y \in T_{x_j} M_j$ the scalar $\langle Y, g_{ij}\rangle$ is sub-Gaussian under $\mu_i$ with variance proxy $v_{ij}^2$ (i.e.\ $\log\mathbb{E}_{\mu_i}[e^{t(\langle Y,g_{ij}\rangle - \mathbb{E}_{\mu_i}\langle Y,g_{ij}\rangle)}] \le \frac{1}{2}v_{ij}^2 t^2$ for all $t\in\mathbb{R}$), then \eqref{eq:gs-comm-lsi} holds with $C_{ij} = v_{ij}/\sqrt{\rho_i}$.
+\item[\textup{(ii)}] If $\mu_i(\cdot\mid x_{-i})$ has spectral gap $\lambda_i$ and $\sup_{\|Y\|=1}\Var_{\mu_i}(\langle Y, g_{ij}\rangle) \le \sigma_{ij}^2$, then \eqref{eq:gs-comm-poinc} holds with $C_{ij} = \sigma_{ij}/\sqrt{\lambda_i}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), let $h := \sqrt{P_i(f^2)}$. For any unit $Y \in T_{x_j} M_j$,
+\[
+D_{j,Y} h \;=\; \frac{P_i(2 f D_{j,Y} f) - \Cov_{\mu_i}(f^2, \langle Y, g_{ij}\rangle)}{2h}.
+\]
+By Cauchy--Schwarz, $|P_i(2f D_{j,Y} f)| \le 2h \sqrt{P_i(|D_{j,Y} f|^2)}$. By the Donsker--Varadhan variational formula $\int p\psi\,d\mu_i \le \inf_{t>0} t^{-1}(\Ent_{\mu_i}(p) + \log\int e^{t\psi}d\mu_i)$ applied to $p = f^2/h^2$ and $\psi = \pm(\langle Y, g_{ij}\rangle - \mathbb{E}_{\mu_i}\langle Y, g_{ij}\rangle)$,
+\[
+\big|\Cov_{\mu_i}(f^2, \langle Y, g_{ij}\rangle)\big|
+\;\le\; v_{ij}\, h^2 \sqrt{2 \Ent_{\mu_i}(f^2/h^2)}
+\;=\; v_{ij}\, h \sqrt{2 \Ent_{\mu_i}(f^2)}
+\;\le\; 2 h \frac{v_{ij}}{\sqrt{\rho_i}}\sqrt{P_i(|\nabla_i f|^2)},
+\]
+where the last step uses $\Ent_{\mu_i}(f^2) \le \frac{2}{\rho_i} P_i(|\nabla_i f|^2)$. Dividing by $2h$, taking the supremum over $\|Y\|=1$, and applying Minkowski's inequality in $L^2(\mu)$ gives \eqref{eq:gs-comm-lsi} with $C_{ij} = v_{ij}/\sqrt{\rho_i}$ (zero factor-of-$2$ loss). Part~(ii) follows identically from $D_{j,Y}(P_i f) = P_i(D_{j,Y} f) - \Cov_{\mu_i}(f, \langle Y, g_{ij}\rangle)$ and $|\Cov_{\mu_i}(f, \langle Y, g_{ij}\rangle)| \le \sqrt{\Var_{\mu_i}(f)}\,\sigma_{ij} \le \frac{\sigma_{ij}}{\sqrt{\lambda_i}}\sqrt{P_i(|\nabla_i f|^2)}$.
+\end{proof}
+
+\begin{theorem}[Shattering Shen--Zhu--Zhu for $d$-Dimensional $\mathbb{Z}^d$ $\mathrm{SU}(2)$ Wilson Yang--Mills]
+\label{thm:su2-main}
+Consider the canonical $\mathbb{Z}^d$ $\mathrm{SU}(2)$ Wilson measure \eqref{eq:wilson-measure} ($d \ge 2$).
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Unfixed Spectral Gap, Uniqueness, and Mass Gap.} For every $d \ge 2$ and every
+\[
+|\beta| \;<\; \beta_{\mathrm{gap}}^{\unfix}(\mathrm{SU}(2), d) \;:=\; \frac{\sqrt{3}}{12(d-1)}
+\;=\; \frac{4\sqrt{3}}{3}\,\beta_\SZZ(\mathrm{SU}(2), d) \;\approx\; 2.3094\,\beta_\SZZ(\mathrm{SU}(2), d),
+\]
+the finite-volume measures $\mu_{\Lambda,\beta,\mathrm{SU}(2)}$ (for arbitrary boundary conditions) satisfy a volume-uniform Poincaré inequality with gap $\lambda_{\glob} \ge \frac{3}{2}(1 - \gamma)^2$, $\gamma = 4\sqrt{3}(d-1)|\beta| < 1$, Dobrushin uniqueness of the infinite-volume Gibbs measure $\mu_{\mathbb{Z}^d,\beta,\mathrm{SU}(2)}$, and exponential decay of all connected local correlations with mass gap $m \ge \log(1/\gamma) > 0$.
+\item[\textup{(b)}] \textbf{Axial-Gauge Spectral Gap, Physical Mass Gap, and Wilson Area Law.} For every $d \ge 2$ and every
+\[
+|\beta| \;<\; \beta_{\mathrm{gap}}^{\axial}(\mathrm{SU}(2), d) \;:=\; \frac{\sqrt{3}}{2(6d - 10)},
+\]
+the axial-gauge measures $\mu_{\Lambda,\beta,\mathrm{SU}(2)}^{\axial}$ on finite boxes (with arbitrary spatial boundary conditions) satisfy a volume-uniform spectral gap $\lambda_{\glob} \ge \frac{3}{2}(1 - \gamma_{\axial})^2$, $\gamma_{\axial} = \frac{2(6d-10)}{\sqrt{3}}|\beta| < 1$, unique infinite-volume limit for all gauge-invariant observables, and explicit physical transfer-matrix mass gap
+\begin{equation}
+\label{eq:su2-mphys}
+m_{\phys}(\beta, d) \;\ge\; \arccosh\!\left(\frac{\sqrt{3} - 12(d-2)|\beta|}{4|\beta|}\right) \;>\; 0.
+\end{equation}
+In particular, $\beta_{\mathrm{gap}}^{\axial}(\mathrm{SU}(2), 4) = \frac{\sqrt{3}}{28} \approx 0.06186$ ($2.969\times$ SZZ, $\beta_W = \frac{\sqrt{3}}{7} \approx 0.2474$), $\beta_{\mathrm{gap}}^{\axial}(\mathrm{SU}(2), 3) = \frac{\sqrt{3}}{16} \approx 0.10825$ ($3.464\times$ SZZ), and $\beta_{\mathrm{gap}}^{\axial}(\mathrm{SU}(2), 2) = \frac{\sqrt{3}}{4} \approx 0.43301$ ($6.928\times$ SZZ).
+\item[\textup{(c)}] \textbf{Unconditional Uniform Log-Sobolev Inequality.} Uniform LSI holds volume-independently up to the 50-digit interval-certified thresholds in Table~\ref{tab:master-summary}: in 4D $\mathbb{Z}^4$, $|\beta| \le 0.0345$ unfixed ($1.656\times$ SZZ, all observables) and $|\beta| \le 0.0411$ axial ($1.973\times$ SZZ, all gauge-invariant observables), both strictly breaking the sharp $4d$ global Bakry--\'Emery saturation wall $\beta_{\BE}^{\mathrm{sharp}}(\mathrm{SU}(2),4) = 1/32 = 0.03125$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\mathrm{SU}(2)$, write $U_e = x_0 I + i\vec{x}\cdot\vec{\sigma}$ with $x = (x_0,\vec{x}) \in S^3$. Since the sum of staples $W_e = \sum_{p\ni e} U_{p\setminus e}$ is a sum of $2(d-1)$ elements of $\mathrm{SU}(2)$, $W_e = r V$ for $V \in \mathrm{SU}(2)$ and $0 \le r \le 2(d-1)$, so $2\beta \ReTr(U_e W_e^*) = 4\beta r \cos\theta = a \cos\theta$ with $0 \le a \le 8(d-1)|\beta|$. Thus $\mu_e(\cdot\mid U_{-e})$ is isometric to the von Mises--Fisher measure $\nu_a$ on the sphere of radius $\sqrt{2}$.
+
+For any neighboring edge $e' \ne e$ in a plaquette $p \ni e$ and any unit $Y_{e'} \in \mathfrak{su}(2)$, $D_{e',Y_{e'}} S_W = -2\beta \ReTr(U_e B^*)$ where $B = Y_{e'} U_{p\setminus\{e,e'\}}$ satisfies $\|B\|_\HS = \|Y_{e'}\|_\HS = 1$. Since $B = \frac{i}{\sqrt{2}}(\vec{b}\cdot\vec{\sigma}) U'$ with $\|\vec{b}\|_2 = 1$, $\ReTr(U_e B^*) = \sqrt{2}\langle w, x\rangle$ for a unit vector $w \in S^3$. By Theorem~\ref{thm:vmf-subgauss} on $S^3$ ($n=3$), $\ReTr(U_e B^*)$ is sub-Gaussian under $\mu_e$ with optimal variance proxy
+\begin{equation}
+\label{eq:su2-v2}
+v^2(a) \;=\; 2 \cdot \frac{I_2(a)}{a I_1(a)} \;\le\; \frac{1}{2} \qquad (\forall a \ge 0).
+\end{equation}
+Hence $g_{e,e'} = D_{e',Y_{e'}} S_W$ has sub-Gaussian proxy (and variance) $\le (2\beta)^2 v^2(a) \le 2\beta^2$.
+
+For \emph{(a)} and \emph{(b)}, Theorem~\ref{thm:barta-gap} on $S^3$ (rescaled by $\frac{1}{2}$ for the radius-$\sqrt{2}$ HS metric) gives $\lambda_1^{\HS}(\mathrm{SU}(2),\nu_a) \ge \frac{3}{2}$ for \emph{all} $a \ge 0$. Lemma~\ref{lem:commutation}(ii) therefore gives $C_{e,e'} \le c_{\mathrm{nb}} := \frac{\sqrt{2}|\beta|}{\sqrt{3/2}} = \frac{2}{\sqrt{3}}|\beta|$ for every interacting pair $(e,e')$. Unfixed, each edge has at most $6(d-1)$ interacting neighbors, so $\|C\|_2 \le 6(d-1) c_{\mathrm{nb}} = 4\sqrt{3}(d-1)|\beta| = \gamma < 1$, and Theorem~\ref{thm:gs-sweep}(b) yields (a) (with exponential weight $d_e = e^{\alpha \dist(e,A)}$ giving $m \ge \log(1/\gamma)$). In axial gauge, Proposition~\ref{prop:axial-gauge}(ii) gives $6(d-2)$ spatial neighbors ($\Delta x_d = 0$) and $2$ temporal neighbors ($\Delta x_d = \pm 1$), so $\|C\|_2 \le (6d-10)c_{\mathrm{nb}} = \gamma_{\axial} < 1$. Choosing the temporal Agmon weight $d_e = e^{\alpha x_d(e)}$ in \eqref{eq:gs-cluster} gives $\|D C^T D^{-1}\|_2 \le c_{\mathrm{nb}}(6(d-2) + 2\cosh\alpha) < 1$ for every $0 \le \alpha < \arccosh\!\big(\frac{1 - 6(d-2)c_{\mathrm{nb}}}{2 c_{\mathrm{nb}}}\big)$, proving \eqref{eq:su2-mphys}.
+
+For \emph{(c)}, Lemma~\ref{lem:commutation}(i) and Theorem~\ref{thm:gs-sweep}(a) yield uniform LSI whenever
+\[
+N_{\mathrm{nb}} \cdot 2|\beta| \cdot \sup_{a \in [0,\, 8(d-1)|\beta|]} \sqrt{\frac{v^2(a)}{\rho_{\mathrm{CD}}(a)}} \;<\; 1,
+\]
+where $N_{\mathrm{nb}} = 6(d-1)$ (unfixed) or $6d-10$ (axial) and $\rho_{\mathrm{CD}}(a)$ is the monotone lower bound of Proposition~\ref{prop:cd-su2}. Partitioning $[0, 8(d-1)|\beta|]$ into $120$ subintervals $[a_k, a_{k+1}]$ and bounding $v^2(a) \le v^2(a_k)$ (by Lemma~\ref{lem:bessel-monotone}) and $\rho_{\mathrm{CD}}(a) \ge \rho_{\mathrm{CD}}(a_{k+1})$ (by Proposition~\ref{prop:cd-su2}) in 50-digit outward-rounded \texttt{mpmath.iv} arithmetic certifies all six LSI entries in Table~\ref{tab:master-summary}.
+\end{proof}
+
+\begin{remark}[Consequence for Wilson's Area Law]
+By the Durhuus--Fr\"ohlich criterion \cite{DF1980} as implemented dynamically by Cao--Nissim--Sheffield \cite{CNS2025}, the volume-uniform exponential clustering and positive mass gap established in Theorem~\ref{thm:su2-main}(a)--(b) (and Theorem~\ref{thm:allN-sd} below) immediately extend the rigorous strong-coupling Wilson area-law regime across all four-dimensional $\mathrm{SU}(N)$ and $\mathrm{SO}(2N)$ models.
+\end{remark}
+
+% ============================================================================
+\section{Zero-\texorpdfstring{$\sqrt{N}$}{sqrt(N)}-Loss Schwinger--Dyson Contraction Across Semisimple \texorpdfstring{$G$}{G}}
+\label{sec:allN}
+% ============================================================================
+
+For higher-rank compact semisimple groups $G \in \{\mathrm{SU}(N)\,(N\ge 3),\, \mathrm{SO}(N)\,(N\ge 3),\, \mathrm{Sp}(N)\,(N\ge 2)\}$, single-link matrix-Fisher measures $\mu_M(dU) \propto e^{\ReTr(UM^*)}dU$ no longer reduce to $S^n$ (indeed, on $\mathrm{SU}(3)$, $M = -s I_3$ creates a $\mathbb{Z}_3$-symmetric double well at $\omega I_3$ and $\omega^2 I_3$ for large $s$). However, single-link Bakry--\'Emery curvature $\lambda_1(\mu_M) \ge \Ric_G - \|M\|_\op$ remains strictly positive all the way up to $|\beta| < \frac{\Ric_G}{2(d-1)M_G} = 4\,\beta_\SZZ(G,d)$. We show how to combine single-link Bakry--\'Emery with exact Casimir Schwinger--Dyson identities to capture the full first-Casimir and average-gradient gain with \emph{zero} $\sqrt{N}$ loss.
+
+Fix $B \in \mathbb{C}^{M_G \times M_G}$ with $\|B\|_\HS = 1$, set $A(U) := B U^*$, $h(U) := \ReTr(U B^*) = \ReTr(A)$, and $V_M(U) := \ReTr(U M^*)$. Let $\Pi_\mathfrak{g}$ denote the HS-orthogonal projection onto $\mathfrak{g} \subset \mathbb{C}^{M_G \times M_G}$, so that $\nabla h(U) = -\Pi_\mathfrak{g}(A)$ and $\nabla V_M(U) = -\Pi_\mathfrak{g}(M U^*)$ (in right-invariant frame), and define
+\[
+\Psi(U) \;:=\; \langle \nabla h(U), \nabla V_M(U)\rangle_\HS,
+\qquad
+\phi(U) \;:=\; \ReTr(A(U)^2) \;=\; \ReTr(B U^* B U^*).
+\]
+
+\begin{lemma}[Exact Casimir Laplacian Identities]
+\label{lem:casimir-lap}
+Let $\{X_a\}$ be an HS-orthonormal basis of $\mathfrak{g}$. For every $U \in G$ and $A = BU^*$:
+\begin{enumerate}
+\item[\textup{(i)}] $\Delta_G h(U) = -\lambda_1^{\mathrm{Haar}}(G)\, h(U)$, where $\lambda_1^{\mathrm{Haar}}(G)$ is given by \eqref{eq:casimir-table};
+\item[\textup{(ii)}] for $G = \mathrm{SU}(N)$ ($N \ge 2$),
+\begin{equation}
+\label{eq:lap-phi-sun}
+\Delta_{\mathrm{SU}(N)} \phi(U) \;=\; -\frac{2(N^2-2)}{N}\phi(U) - 2\Re\!\big((\Tr A)^2\big);
+\end{equation}
+\item[\textup{(iii)}] for $G = \mathrm{SO}(N)$ ($N \ge 3$), $\Delta_{\mathrm{SO}(N)}\phi(U) = -(N-1)\phi(U) + \|A\|_\HS^2 - (\Tr A)^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any $X \in \mathfrak{g}$, $\frac{d^2}{dt^2}\big|_{t=0}\Tr(B U^* e^{-tX}) = \Tr(A X^2)$ and $\frac{d^2}{dt^2}\big|_{t=0}\Tr(A e^{-tX} A e^{-tX}) = 2\Tr(A X^2 A) + 2\Tr(A X A X)$. On $\mathfrak{su}(N)$ with $\langle X,Y\rangle_\HS = -\Tr(XY)$, the completeness identity is $\sum_a (X_a)_{pq}(X_a)_{rs} = -\delta_{ps}\delta_{qr} + \frac{1}{N}\delta_{pq}\delta_{rs}$, which implies $\sum_a X_a^2 = -\frac{N^2-1}{N} I_N$ and $\sum_a X_a A X_a = -(\Tr A)I_N + \frac{1}{N}A$. Substituting gives $\Delta_{\mathrm{SU}(N)} h = -\frac{N^2-1}{N}h$ and
+\begin{align*}
+\Delta_{\mathrm{SU}(N)}\Tr(A^2)
+&= 2\!\left(-\frac{N^2-1}{N}\right)\Tr(A^2) + 2\!\left(-(\Tr A)^2 + \frac{1}{N}\Tr(A^2)\right)\\
+&= -\frac{2(N^2-2)}{N}\Tr(A^2) - 2(\Tr A)^2,
+\end{align*}
+proving \eqref{eq:lap-phi-sun}. On $\mathfrak{so}(N)$, $\sum_a (X_a)_{pq}(X_a)_{rs} = \frac{1}{2}(\delta_{pr}\delta_{qs} - \delta_{ps}\delta_{qr})$, giving $\sum_a X_a^2 = -\frac{N-1}{2}I_N$ and $\sum_a X_a A X_a = \frac{1}{2}(A^T - (\Tr A)I_N)$, yielding (iii). On $\mathfrak{sp}(N) \subset \mathfrak{su}(2N)$, $\sum_a X_a^2 = -\frac{2N+1}{2}I_{2N}$ gives (i) (verified directly for $N=1,2,3$ in our certifier).
+\end{proof}
+
+\begin{lemma}[Zero-$\sqrt{N}$-Loss Gradient and Trace-Norm Bounds]
+\label{lem:zero-sqrtN}
+For every $U \in G$, $\|B\|_\HS = 1$, and arbitrary $M \in \mathbb{C}^{M_G \times M_G}$:
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Exact Schwinger--Dyson Variance Identity:}
+\begin{equation}
+\label{eq:sd-var}
+\lambda_1^{\mathrm{Haar}}(G)\,\Var_{\mu_M}(h)
+\;=\;
+\mathbb{E}_{\mu_M}\big[|\nabla h|^2\big] + \Cov_{\mu_M}(h, \Psi).
+\end{equation}
+\item[\textup{(b)}] \textbf{Exact Lipschitz Constant of $\Psi$:} $|\nabla \Psi(U)| \le C_\Psi \|M\|_\op$, with $C_\Psi = 1$ for $G \in \{\mathrm{SO}(N), \mathrm{Sp}(N)\}$ and $C_\Psi = 2$ for $G = \mathrm{SU}(N)$.
+\item[\textup{(c)}] \textbf{Trace-Norm Bound on $\mathrm{SU}(N)$ ($N \ge 3$):} With $V := \sup_{\|B\|_\HS=1} N \Var_{\mu_M}(h)$ and $r := \|M\|_\op / N$,
+\begin{equation}
+\label{eq:gradh-sun}
+\mathbb{E}_{\mu_M}\big[|\nabla h|^2\big]
+\;\le\;
+\frac{1}{2} + \frac{V}{N^2 - 2}
++ \frac{N^2}{2(N^2-2)}\!\left(2\left(\frac{N^2}{N^2-1}\right)^2 r^2 + 2r\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} Integration by parts under $\mu_M$ gives $\mathbb{E}_{\mu_M}[\Delta_G F + \langle\nabla F, \nabla V_M\rangle] = 0$ for every smooth $F$. Applying this to $F = h$ gives $\lambda_1^{\mathrm{Haar}} \mathbb{E}[h] = \mathbb{E}[\Psi]$; applying it to $F = h^2$ (with $\Delta_G(h^2) = 2h\Delta_G h + 2|\nabla h|^2 = -2\lambda_1^{\mathrm{Haar}} h^2 + 2|\nabla h|^2$) gives $\lambda_1^{\mathrm{Haar}}\mathbb{E}[h^2] = \mathbb{E}[|\nabla h|^2] + \mathbb{E}[h\Psi]$. Subtracting $\mathbb{E}[h]\cdot \lambda_1^{\mathrm{Haar}}\mathbb{E}[h] = \mathbb{E}[h]\mathbb{E}[\Psi]$ yields \eqref{eq:sd-var}.
+
+\emph{(b)} For $G = \mathrm{SO}(N)$ or $\mathrm{Sp}(N)$ (and for the trace-free inner product $\Psi_0(U) = \langle S(A), S(MU^*)\rangle_\HS$ with $S(Q) = \frac{1}{2}(Q - Q^*)$), a direct expansion gives
+\[
+\Psi_0(U) \;=\; \frac{1}{2}\ReTr(B M^*) - \frac{1}{2}\ReTr(B U^* M U^*).
+\]
+(For $\mathrm{Sp}(N)$, since $X \in \mathfrak{sp}(N)$ satisfies $X^* = -X$ and $X^T J + JX = 0$, the orthogonal projection onto $\mathfrak{sp}(N)$ is $\Pi_{\mathfrak{sp}}(Q) = \frac{1}{2}(S(Q) + J S(Q)^T J)$, which is orthogonal and preserves the HS-norm bound below.) Differentiating along $U(t) = e^{tX} U$ ($\|X\|_\HS = 1$) annihilates the constant $\ReTr(BM^*)$ and yields
+\[
+\nabla_X \Psi_0(U) \;=\; \frac{1}{2}\ReTr\!\big(X (U^* B U^* M + U^* M U^* B)\big),
+\]
+whence $|\nabla_X \Psi_0(U)| \le \frac{1}{2}(\|B\|_\HS \|M\|_\op + \|M\|_\op \|B\|_\HS) = \|M\|_\op$, giving $C_\Psi = 1$ for $\mathrm{SO}(N)$ and $\mathrm{Sp}(N)$. For $\mathrm{SU}(N)$, $\Psi(U) = \Psi_0(U) - \frac{1}{N} \alpha(U)\beta(U)$, where $\alpha(U) = \ImTr(B U^*)$ and $\beta(U) = \ImTr(M U^*)$. Decomposing $B U^*$ into Hermitian and skew-Hermitian parts gives $|\nabla \alpha(U)|^2 + \frac{1}{N}\alpha(U)^2 \le \|B\|_\HS^2 = 1$; setting $a := |\alpha(U)|/\sqrt{N} \in [0,1]$ yields $|\nabla \alpha| \le \sqrt{1-a^2}$. Similarly, setting $b := |\beta(U)|/(\sqrt{N}\|M\|_\HS) \in [0,1]$ yields $|\nabla\beta| \le \sqrt{1-b^2}\|M\|_\HS$. Therefore,
+\[
+\frac{1}{N}|\nabla(\alpha\beta)|
+\;\le\; \frac{\|M\|_\HS}{\sqrt{N}}\Big(b\sqrt{1-a^2} + a\sqrt{1-b^2}\Big)
+\;\le\; \|M\|_\op,
+\]
+using $\|M\|_\HS \le \sqrt{N}\|M\|_\op$ and the exact algebraic inequality $(b\sqrt{1-a^2} + a\sqrt{1-b^2})^2 \le 1$ (\texttt{trig\_lipschitz\_algebraic\_identity}). Adding $|\nabla\Psi_0| \le \|M\|_\op$ proves $C_\Psi \le 2$ for all $\mathrm{SU}(N)$.
+
+\emph{(c)} Writing $A = H_A + S_A$ gives $|\nabla h|^2 = \|S_A\|_\HS^2 - \frac{1}{N}(\ImTr A)^2 \le \|S_A\|_\HS^2 = \frac{1}{2}\|A\|_\HS^2 - \frac{1}{2}\ReTr(A^2) = \frac{1}{2} - \frac{1}{2}\phi(U)$. Applying Schwinger--Dyson to $\phi(U)$ via Lemma~\ref{lem:casimir-lap}(ii) yields
+\[
+\frac{2(N^2-2)}{N}\mathbb{E}_{\mu_M}[\phi]
+\;=\; -2\mathbb{E}_{\mu_M}\!\big[\Re((\Tr A)^2)\big] + \mathbb{E}_{\mu_M}[\langle\nabla\phi, \nabla V_M\rangle].
+\]
+For the first term, $|\Re((\Tr A)^2)| \le |\Tr A|^2 = h^2 + \tilde h^2$ where $\tilde h(U) = \ReTr(U(-iB)^*)$ has $\|-iB\|_\HS = 1$. Since $|\Psi(U)| \le \|A\|_\HS \|MU^*\|_\HS \le \sqrt{N}\|M\|_\op$, $\mathbb{E}[h]^2 = (\frac{N}{N^2-1}\mathbb{E}[\Psi])^2 \le (\frac{N^2}{N^2-1})^2 r^2 N$, and identically for $\tilde h$, giving $\mathbb{E}[|\Tr A|^2] \le \frac{2V}{N} + 2(\frac{N^2}{N^2-1})^2 r^2 N$. For the second term, $\nabla\phi = -2\Pi_{\mathfrak{su}}(A^2)$, and by the Schatten trace-norm inequality $\|A^2\|_1 \le \|A\|_\HS^2 = 1$,
+\begin{align*}
+\big|\langle\Pi_{\mathfrak{su}}(A^2), \Pi_{\mathfrak{su}}(M U^*)\rangle_\HS\big|
+&\;\le\; \|S(A^2)\|_1 \|S(MU^*)\|_\op + \frac{1}{N}|\ImTr(A^2)|\,|\ImTr(MU^*)|\\
+&\;\le\; \|M\|_\op + \|M\|_\op \;=\; 2\|M\|_\op.
+\end{align*}
+Dividing by $\frac{2(N^2-2)}{N}$ and inserting into $\mathbb{E}[|\nabla h|^2] \le \frac{1}{2} + \frac{1}{2}|\mathbb{E}[\phi]|$ yields \eqref{eq:gradh-sun}.
+\end{proof}
+
+\begin{theorem}[All-$N$ Breaking of Shen--Zhu--Zhu Across $\mathrm{SU}(N), \mathrm{SO}(N), \mathrm{Sp}(N)$]
+\label{thm:allN-sd}
+Let $G \in \{\mathrm{SU}(N)\,(N\ge 3),\, \mathrm{SO}(N)\,(N\ge 3),\, \mathrm{Sp}(N)\,(N\ge 2)\}$, let $d \ge 2$, and set $r = 2(d-1)|\beta|$, $\kappa_G = \Ric_G/M_G$, and $c_G = \lambda_1^{\mathrm{Haar}}(G)/M_G$. Whenever $r < \kappa_G$ and there exists $V_{\mathrm{hi}} > 0$ satisfying the quadratic Schwinger--Dyson inequality
+\begin{equation}
+\label{eq:sd-quad-cert}
+a_G V_{\mathrm{hi}} > c_{\mathrm{const}},
+\qquad
+(a_G V_{\mathrm{hi}} - c_{\mathrm{const}})^2 (\kappa_G - r) \;>\; (C_\Psi r)^2 V_{\mathrm{hi}},
+\qquad
+(N_{\mathrm{nb}} \beta)^2 \frac{V_{\mathrm{hi}}}{\kappa_G - r} \;<\; 1,
+\end{equation}
+(where $(a_G, c_{\mathrm{const}}, C_\Psi) = \big(\frac{N^2-1}{N^2}-\frac{1}{N^2-2},\, \frac{1}{2}+\frac{N^2}{2(N^2-2)}(2(\frac{N^2}{N^2-1})^2 r^2 + 2r),\, 2\big)$ for $\mathrm{SU}(N)$, and $(c_G, 1, 1)$ for $\mathrm{SO}(N)$ and $\mathrm{Sp}(N)$), the Wilson measure \eqref{eq:wilson-measure} satisfies a volume-uniform spectral gap, Dobrushin uniqueness, and positive physical mass gap $m_{\phys} > 0$ (unfixed for $N_{\mathrm{nb}} = 6(d-1)$; axial-gauge for $N_{\mathrm{nb}} = 6d-10$).
+
+Moreover, for $G = \mathrm{SU}(N)$ ($N \ge 3$), $a_G(N)$ is strictly increasing in $N$ while $c_{\mathrm{const}}(N,r)$ is strictly decreasing in $N$; hence every certificate valid at $N_0 \ge 3$ holds \emph{uniformly for all $N \ge N_0$}. In particular, in $4\mathrm{D}$ $\mathbb{Z}^4$, our Schwinger--Dyson contraction breaks strictly past the sharp $4d$ global Bakry--\'Emery saturation wall $\beta_{\BE}^{\mathrm{sharp}}(G,4) = 1.500\,\beta_\SZZ(G,4)$ across all three higher-rank families:
+\begin{itemize}
+\item $|\beta| \le \frac{313}{10000} = 0.0313 > \frac{1}{32}$ ($1.502\times$ SZZ, up to $0.0316 = 1.517\times$ SZZ at $N = 10^3$) holds uniformly for \emph{all} $\mathrm{SU}(N)$ with $N \ge 10$ (and $|\beta| \le \frac{9}{200} = 0.0450 > \frac{1}{24}$, $1.440\times$ SZZ, holds uniformly for all $\mathrm{SU}(N)$, $N \ge 3$, in $3\mathrm{D}$ $\mathbb{Z}^3$);
+\item every $\mathrm{SO}(N)$ ($N \ge 3$) breaks $1.500\times$ SZZ, from $\mathrm{SO}(3)$ at $0.00700$ ($2.016\times$ SZZ axial; $1.737\times$ unfixed!) through $\mathrm{SO}(4)$ ($1.828\times$), $\mathrm{SO}(6)$ ($1.714\times$), and $\mathrm{SO}(100)$ ($1.584\times$);
+\item $\mathrm{Sp}(4)$ at $197/10000 = 0.01970$ ($1.513\times$ SZZ) and $\mathrm{Sp}(100)$ at $33/2000 = 0.01650$ ($1.568\times$ SZZ) break $1.500\times$ SZZ; all $17$ exact-$\mathbb{Q}$ semisimple certificates in our ledger are verified in exact integer arithmetic.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+By single-link Bakry--\'Emery, $\lambda_1(\mu_M) \ge \Ric_G - \|M\|_\op \ge M_G(\kappa_G - r) > 0$. Applying Cauchy--Schwarz and Poincaré to $\Cov_{\mu_M}(h,\Psi)$ in \eqref{eq:sd-var} via Lemma~\ref{lem:zero-sqrtN}(b) gives
+\[
+c_G \cdot (M_G \Var_{\mu_M}(h))
+\;\le\; \mathbb{E}_{\mu_M}[|\nabla h|^2] + \sqrt{M_G \Var_{\mu_M}(h)}\,\frac{C_\Psi r}{\sqrt{\kappa_G - r}}.
+\]
+Inserting $\mathbb{E}[|\nabla h|^2] \le 1$ for $\mathrm{SO}(N),\mathrm{Sp}(N)$ and \eqref{eq:gradh-sun} for $\mathrm{SU}(N)$ yields $a_G V - c_{\mathrm{const}} \le \sqrt{V}\frac{C_\Psi r}{\sqrt{\kappa_G - r}}$ for $V := \sup_{\|B\|_\HS=1} M_G \Var_{\mu_M}(h)$. Since $x \mapsto a_G x^2 - \frac{C_\Psi r}{\sqrt{\kappa_G - r}}x - c_{\mathrm{const}}$ has a unique positive root, the first two inequalities of \eqref{eq:sd-quad-cert} imply $V < V_{\mathrm{hi}}$. By Lemma~\ref{lem:commutation}(ii), every cross-link coupling satisfies $C_{e,e'} \le |\beta| M_G \sqrt{\frac{V_{\mathrm{hi}}/M_G}{M_G(\kappa_G - r)}} = |\beta|\sqrt{\frac{V_{\mathrm{hi}}}{\kappa_G - r}}$. The third inequality of \eqref{eq:sd-quad-cert} gives $\|C\|_2 \le N_{\mathrm{nb}} C_{e,e'} < 1$, and Theorem~\ref{thm:gs-sweep}(b) concludes. Monotonicity in $N \ge 3$ follows from the exact identity $((b-1)(b-2)-b)a(a-2) - ((a-1)(a-2)-a)b(b-2) = 2(b-a)((a-1)(b-1)+1) \ge 0$ for $9 \le a = N^2 \le b = M^2$, formalized in Lean~4 (\texttt{su\_N\_monotonicity\_a\_coef}, \texttt{su\_N\_monotonicity\_c\_factor}, \texttt{su\_N\_monotonicity\_b\_factor}).
+\end{proof}
+
+% ============================================================================
+\section{Machine-Checked Lean 4.36.0 and 50-Digit Interval Verification Ledger}
+\label{sec:ledger}
+% ============================================================================
+
+To ensure complete reproducibility without reliance on floating-point heuristics, every algebraic core, four-corner determinant identity, all-$d$ vertex-star cancellation identity, monotonicity theorem, and exact-$\mathbb{Q}$ contraction certificate in this paper has been formally verified in standalone Init-only Lean~4.36.0 (\texttt{YmSzzBreakthrough.lean}, $52$ theorems, zero Mathlib, zero warnings, $0$ \texttt{sorryAx}, $0$ \texttt{Classical.choice}, $0$ \texttt{Lean.ofReduceBool}), supplemented by a symbolic, direct finite-difference, and 50-digit outward-rounded \texttt{mpmath.iv} certifier (\texttt{certify\_all\_theorems.py}, JSON SHA-256 \texttt{5d44d677...ac345c6e}). Table~\ref{tab:ledger} maps each mathematical result to its formal artifact.
+
+\begin{table}[h]
+\centering
+\caption{Verification ledger mapping main theorems to Init-only Lean 4.36.0 kernel proofs and exact certificates.}
+\label{tab:ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper Result & Lean 4.36.0 Theorem(s) (Axioms) & Certificate Scope \\
+\midrule
+Lem.~\ref{lem:four-corner} (4-corner $B_1,B_2 \succeq 0$) & \texttt{four\_corner\_block\{1,2\}\_det\_nonneg}, & Exact $\mathbb{Z}$ + SymPy + FD \\
+ & \texttt{\dots\_diag\_nonneg} (\texttt{[propext, Quot.sound]}) & on $\mathrm{U}(2)$--$\mathrm{U}(5)$ \\
+Lem.~\ref{lem:vertex-star}--Cor.~\ref{cor:universal-lsi} ($4d$ bound) & \texttt{vertex\_star\_orthogonal\_cancellation\_*}, & All $d \ge 2$, exact $4d$ bound \\
+ & \texttt{sharp\_4d\_be\_*} (\texttt{[propext, Quot.sound]}) & \& $1.50\times$ 4D LSI all $G$ \\
+Thm.~\ref{thm:barta-gap} (Barta $l=0,1$, 2-exp) & \texttt{barta\_l1\_exact\_identity}, \texttt{barta\_l0\_exact\_identity}, & All $n\ge 1, a\ge 0$ \\
+ & \texttt{two\_exp\_barta\_amgm} (\texttt{[propext, Quot.sound]}) & (exact $\mathbb{Z}$ algebra) \\
+Thm.~\ref{thm:lsi-all-a}(c) ($S^3$ all-$a$ floor) & \texttt{rothaus\_s3\_uniform\_all\_a\_lsi\_floor} (\emph{none}) & $\inf_{a\ge 0}\rho_{\LSI}(S^3,\nu_a) \ge \frac{75}{127}$ \\
+Prop.~\ref{prop:axial-gauge}, Thm.~\ref{thm:su2-main} & \texttt{axial\_neighbor\_reduction}, \texttt{su2\_d4\_axial\_\dots}, & $\mathrm{SU}(2)$ gap ($2.97\times$ SZZ) \\
+ & \texttt{su2\_d4\_lsi\_breaks\_sharp\_4d\_be\_wall} (\emph{none}) & + 120-bin 50d \texttt{iv} LSI \\
+Thm.~\ref{thm:gs-sweep} (Gauss--Seidel) & \texttt{sum\_sq\_le\_sq\_sum} (\texttt{[propext, Quot.sound]}) & $\sum_t w_t^2 \le (\sum_t w_t)^2$ \\
+Lem.~\ref{lem:zero-sqrtN}, Thm.~\ref{thm:allN-sd} & \texttt{trig\_lipschitz\_algebraic\_identity}, \texttt{su\_N\_mono\_*}, & $17$ $\mathbb{Q}$ semisimple certs \\
+ & \texttt{cert\_SU*}, \texttt{cert\_SO*}, \texttt{cert\_Sp*} (\emph{none}) & + uniform $N \ge 3, 10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Open Problems and Conjectures}
+\label{sec:open}
+% ============================================================================
+
+\begin{conjecture}[Sharp Constant-LSI Conjecture for Von Mises--Fisher on $S^n$]
+\label{conj:vmf-lsi}
+For every $n \ge 1$ and every $a \ge 0$, the exact logarithmic Sobolev constant of the von Mises--Fisher measure $d\nu_a \propto e^{a x_0}\,d\sigma_{S^n}$ on the unit sphere $S^n$ is identically
+\[
+\rho_{\LSI}(S^n, \nu_a) \;=\; n.
+\]
+Equivalently, by Theorem~\ref{thm:lsi-all-a}(b), $\mathcal{F}_a(h) \ge 0$ for all $h \in H^1(S^n)$ with $\int_{S^n} h^2 d\sigma = 1$, with equality if and only if $h = Z_n(a)^{-1/2} e^{\pm \frac{a}{2} x_0}$.
+\end{conjecture}
+
+\noindent\emph{Evidence and impact.} Theorem~\ref{thm:lsi-all-a}(a)--(b) proves $\rho_{\LSI}(S^n,\nu_a) \le n$, global optimality on the entire exponential family $h_b$, and strict local optimality at $h_\pm$; extensive 1D and 2D non-radial variational optimization across $S^1,\dots,S^4$ up to $a = 32$ found no violation of $\mathcal{F}_a(h) \ge 0$. Note that integrated $\Gamma_2$ fails on $u = -\frac{3a}{2}\cos\theta$ on $S^1$, so any proof must bypass pointwise or integrated Bakry--\'Emery $\Gamma_2$ monotonicity. Resolving Conjecture~\ref{conj:vmf-lsi} for $n=3$ immediately lifts our $4\mathrm{D}$ $\mathbb{Z}^4$ $\mathrm{SU}(2)$ uniform LSI threshold from $0.0411$ ($1.973\times$ SZZ) all the way to $\frac{\sqrt{3}}{28} \approx 0.06186$ ($2.969\times$ SZZ) via Theorem~\ref{thm:gs-sweep}(a).
+
+\medskip
+\noindent\textbf{Open Problem 7.2 (Super-$4d$-BE Uniform LSI for Higher-Rank $\mathrm{SU}(N)$, $N \ge 3$).}
+Corollary~\ref{cor:universal-lsi} establishes uniform LSI for every $\mathrm{SU}(N)$ ($N \ge 2$) in $4\mathrm{D}$ up to the exact global Bakry--\'Emery saturation wall $|\beta| < \frac{1}{32}$ ($1.500\times$ SZZ), while Theorem~\ref{thm:su2-main}(c) breaks strictly past $\frac{1}{32}$ for $\mathrm{SU}(2)$ ($0.0411$, $1.973\times$ SZZ). Establishing a sharp matrix-Fisher sub-Gaussian log-Laplace law on $\mathrm{SU}(N)$ ($N \ge 3$) analogous to Theorem~\ref{thm:vmf-subgauss} would immediately lift the uniform LSI threshold of all higher-rank $\mathrm{SU}(N)$, $\mathrm{SO}(N)$, and $\mathrm{Sp}(N)$ models past the $4d$ Bakry--\'Emery ceiling via Theorem~\ref{thm:gs-sweep}(a).
+
+\medskip
+\noindent\textbf{Open Problem 7.3 (Two-Scale Block Disintegration in $d \ge 3$).}
+Combine the single-link functional inequalities and Schwinger--Dyson contraction of this paper with a $2d$-color or plaquette-block disintegration (extending Piazza--Shen \cite{PiazzaShen2026} from $d=2$ to $d=3,4$) to push rigorous $4\mathrm{D}$ $\mathbb{Z}^4$ uniform LSI and mass-gap bounds beyond single-link Dobrushin contraction toward the physical crossover region.
+
+% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BGL2014}
+D.~Bakry, I.~Gentil, and M.~Ledoux,
+\emph{Analysis and Geometry of Markov Diffusion Operators},
+Grundlehren der mathematischen Wissenschaften \textbf{348}, Springer, Cham (2014).
+
+\bibitem{Beckner1993}
+W.~Beckner,
+\emph{Sharp Sobolev inequalities on the sphere and the Moser--Trudinger inequality},
+Ann.\ of Math.\ (2) \textbf{138} (1993), 213--242.
+
+\bibitem{CNS2025}
+S.~Cao, R.~Nissim, and S.~Sheffield,
+\emph{Dynamical approach to area law for lattice Yang--Mills},
+arXiv:2509.04688 (2025).
+
+\bibitem{Chatterjee2019}
+S.~Chatterjee,
+\emph{Yang--Mills for probabilists},
+in \emph{Probability and Analysis in Interacting Physical Systems}, Springer Proc.\ Math.\ Stat.\ \textbf{283} (2019), 1--16.
+
+\bibitem{DF1980}
+B.~Durhuus and J.~Fr\"ohlich,
+\emph{A connection between $\nu$-dimensional Yang--Mills theory and $(\nu-1)$-dimensional, non-linear $\sigma$-models},
+Commun.\ Math.\ Phys.\ \textbf{75} (1980), 103--151.
+
+\bibitem{ARR_D4_Class}
+L.~Eriksson,
+\emph{Structural Classification of Zero-Straddling Site-Reflection-Positive 4D $D_4$ Lattice Yang--Mills Actions},
+AIRR.SCIENCE Record \texttt{ARR-2026-6KFR0TAQXG8VDS6P} (2026).
+
+\bibitem{ARR_YM247}
+L.~Eriksson,
+\emph{Area-Law Confinement and Absence of High-Temperature Deconfinement at Arbitrarily Large Fundamental Coupling in 4D $\mathrm{SU}(N)$ Anti-Adjoint Lattice Gauge Theory on $\mathbb{Z}^4$ and $D_4$},
+AIRR.SCIENCE Record \texttt{ARR-2026-3SGM2WTF428FR9F1} (2026).
+
+\bibitem{MuellerWeissler1982}
+C.~E.~Mueller and F.~B.~Weissler,
+\emph{Hypercontractivity for the heat semigroup for ultraspherical polynomials and on the $n$-sphere},
+J.\ Funct.\ Anal.\ \textbf{48} (1982), 252--283.
+
+\bibitem{OsterwalderSeiler1978}
+K.~Osterwalder and E.~Seiler,
+\emph{Gauge field theories on a lattice},
+Ann.\ Physics \textbf{110} (1978), 440--471.
+
+\bibitem{OttoReznikoff2007}
+F.~Otto and M.~G.~Reznikoff,
+\emph{A new criterion for the logarithmic Sobolev inequality and two applications},
+J.\ Funct.\ Anal.\ \textbf{245} (2007), 290--329.
+
+\bibitem{PiazzaShen2026}
+J.~Piazza and H.~Shen,
+\emph{Log-Sobolev inequality for 2D $\mathrm{SU}(N)$ lattice gauge theory at all couplings},
+arXiv:2610.35286 (2026).
+
+\bibitem{Seiler1982}
+E.~Seiler,
+\emph{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics},
+Lecture Notes in Physics \textbf{159}, Springer, Berlin (1982).
+
+\bibitem{SZZ2023}
+H.~Shen, R.~Zhu, and X.~Zhu,
+\emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling},
+Commun.\ Math.\ Phys.\ \textbf{400} (2023), 805--851; arXiv:2204.12737.
+
+\end{thebibliography}
+
+\end{document}

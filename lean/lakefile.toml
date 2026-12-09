@@ -1,0 +1,6 @@
+name = "ym_szz_breakthrough"
+version = "1.0.0"
+defaultTargets = ["YmSzzBreakthrough"]
+
+[[lean_lib]]
+name = "YmSzzBreakthrough"
