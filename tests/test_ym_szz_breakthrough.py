@@ -286,4 +286,4 @@ def test_lean_artifact_zero_sorry_init_only():
         assert forbidden not in no_comments, f"Forbidden token {forbidden!r} found in Lean file"
     assert re.search(r"(?m)^\s*axiom\b", no_comments) is None, "Custom axiom found in Lean file"
     theorems = re.findall(r"(?m)^\s*theorem\s+([A-Za-z0-9_']+)", no_comments)
-    assert len(theorems) == 54, f"Expected 54 Lean theorems, found {len(theorems)}"
+    assert len(theorems) == 58, f"Expected 58 Lean theorems, found {len(theorems)}"

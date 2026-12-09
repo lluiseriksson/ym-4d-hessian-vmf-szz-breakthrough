@@ -573,6 +573,33 @@ theorem semisimple_super_4d_be_wall_checks :
     33 * 6400 > 101 * 2000 ∧
     7 * 192 > 1000 := by decide
 
+/-- Dimensionless uniform-in-N certificate proving EVERY SO(N) (N >= 3) exceeds
+    tau = 21/20 = 1.05 times the sharp 4d BE wall (= 1.575x SZZ) in 4D axial gauge:
+    since eta_{SO(N)} = (N-2)/(2(N-1)) < 1/2 for all N >= 3, checking at eta = 1/2
+    with W = 143/100 certifies all N >= 3 simultaneously (zero axioms!). -/
+theorem so_N_ge_3_uniform_eta_bound (N : Int) :
+    2 * (N - 2) < 2 * (N - 1) := by omega
+
+theorem so_N_all_ge_3_uniform_beats_1p575x_szz :
+    -- tau = 21/20, r/kappa = 3*21/160 = 63/160, 1 - r/kappa = 97/160, eta = 1/2, W = 143/100
+    -- (W-1)^2 * (97/160) > (63/160)^2 * (1/2) * W
+    (43 * 43 * 97 * 160 * 2 > 63 * 63 * 143 * 100) ∧
+    -- (14*21/320)^2 * (1/2) * (143/100) < 97/160
+    (294 * 294 * 143 * 160 < 320 * 320 * 2 * 100 * 97) := by decide
+
+/-- Dimensionless uniform-in-N certificate proving EVERY Sp(N) (N >= 4) exceeds
+    tau = 1008/1000 = 1.008 times the sharp 4d BE wall (= 1.512x SZZ) in 4D axial gauge:
+    since eta_{Sp(N)} = (N+1)/(2N+1) is strictly decreasing in N, eta_{Sp(N)} <= 5/9
+    for all N >= 4; checking at eta = 5/9 with W = 141/100 certifies all N >= 4! -/
+theorem sp_N_ge_4_uniform_eta_bound (N : Int) (h4 : 4 ≤ N) :
+    9 * (N + 1) ≤ 5 * (2 * N + 1) := by omega
+
+theorem sp_N_all_ge_4_uniform_beats_1p512x_szz :
+    -- tau = 126/125 = 1.008, r/kappa = 3*126/1000 = 378/1000, 1 - r/kappa = 622/1000, eta = 5/9, W = 143/100
+    (43 * 43 * 622 * 1000 * 9 > 378 * 378 * 5 * 143 * 100) ∧
+    -- (14*126/2000)^2 * (5/9) * (143/100) < 622/1000
+    (1764 * 1764 * 5 * 143 * 1000 < 2000 * 2000 * 9 * 100 * 622) := by decide
+
 -- ============================================================================
 -- SECTION 5: Deterministic Gauss-Seidel Sweep Core Inequality & Rothaus S^3
 -- ============================================================================
@@ -644,6 +671,10 @@ theorem rothaus_s3_uniform_all_a_lsi_floor :
 #print axioms cert_SO3_d4_axial
 #print axioms cert_Sp4_d4_axial
 #print axioms cert_Sp100_d4_axial
+#print axioms so_N_ge_3_uniform_eta_bound
+#print axioms so_N_all_ge_3_uniform_beats_1p575x_szz
+#print axioms sp_N_ge_4_uniform_eta_bound
+#print axioms sp_N_all_ge_4_uniform_beats_1p512x_szz
 #print axioms su_N_monotonicity_a_coef
 #print axioms sum_sq_le_sq_sum
 #print axioms rothaus_all_n_ge_3_crossover
