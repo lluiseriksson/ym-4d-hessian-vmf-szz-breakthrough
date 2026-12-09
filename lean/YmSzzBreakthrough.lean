@@ -401,6 +401,21 @@ theorem su2_d4_lsi_breaks_sharp_4d_be_wall :
     345 * 32 > 10000 ∧ 411 * 32 > 10000 ∧
     345 * 48 * 100 > 165 * 10000 ∧ 411 * 48 * 100 > 197 * 10000 := by decide
 
+/-- Elementary single-interval (zero-mpmath!) rational check that SU(2) 4D LSI
+    strictly breaks the sharp 4d BE wall 1/32 = 0.03125 at beta = 33/1000 (unfix)
+    and beta = 39/1000 (axial) using only v^2 <= 1/2 and Prop. 3.5(i):
+      gamma^2 = (N_nb * 2 * beta)^2 * (1/2) / ((1/2) * (3+2a)/(2+2a) * (2-a)) < 1
+      <=> (N_nb * 2 * beta)^2 * (2 + 2a) < (3 + 2a) * (2 - a), where a = 24 * beta. -/
+theorem su2_d4_lsi_single_interval_rational_cert :
+    -- Unfixed: beta = 33/1000 > 1/32, N_nb = 18, a = 792/1000
+    (33 * 32 > 1000) ∧
+    ((18 * 2 * 33) * (18 * 2 * 33) * (2000 + 2 * 792) <
+     1000 * (3000 + 2 * 792) * (2000 - 792)) ∧
+    -- Axial: beta = 39/1000 > 1/32, N_nb = 14, a = 936/1000
+    (39 * 32 > 1000) ∧
+    ((14 * 2 * 39) * (14 * 2 * 39) * (2000 + 2 * 936) <
+     1000 * (3000 + 2 * 936) * (2000 - 936)) := by decide
+
 -- ============================================================================
 -- SECTION 4: Exact Trigonometric Lipschitz Bound & All 17 Semisimple Certs
 -- ============================================================================
@@ -589,10 +604,26 @@ theorem sum_sq_le_sq_sum : ∀ (ws : List Int), (∀ w ∈ ws, 0 ≤ w) →
   intro ws hws
   exact haux ws 0 0 (by decide) (by decide) hws
 
+/-- For every n >= 3, c_n * (2n)^2 >= n <=> n(2n+3) >= (n+2)^2 <=> n^2 - n - 4 >= 0,
+    so the Rothaus supremum over a >= 0 is attained at a = 2n with exact value (2n+2)/n,
+    giving C_LSI <= 2(n+2)/n and inf_{a >= 0} rho_LSI(S^n, nu_a) >= n/(n+2) (3/5 on S^3). -/
+theorem rothaus_all_n_ge_3_crossover (n : Int) (hn : 3 ≤ n) :
+    (n + 2) * (n + 2) ≤ n * (2 * n + 3) := by
+  have h1 : (n - 3) * (n + 2) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
+  have hexp : n * (2 * n + 3) - (n + 2) * (n + 2) = (n - 3) * (n + 2) + 2 := by
+    have t1 : n * (2 * n) = 2 * (n * n) := by
+      rw [← Int.mul_assoc, Int.mul_comm n 2, Int.mul_assoc]
+    rw [Int.mul_add n (2 * n) 3, t1,
+        Int.add_mul n 2 (n + 2), Int.mul_add n n 2, Int.mul_add 2 n 2,
+        Int.sub_mul n 3 (n + 2), Int.mul_add n n 2, Int.mul_add 3 n 2,
+        Int.mul_comm n 2, Int.mul_comm n 3]
+    omega
+  omega
+
 theorem rothaus_s3_uniform_all_a_lsi_floor :
-    6 * 6 * 9 > 3 * 100 ∧
-    (2 * 25 + 68 * 3) = 254 ∧
-    75 * 100 > 59 * 127 := by decide
+    (3 + 2) * (3 + 2) ≤ 3 * (2 * 3 + 3) ∧
+    (2 + 8) * 3 = 10 * 3 ∧
+    2 * 3 * 5 = 10 * 3 := by decide
 
 -- ============================================================================
 -- AXIOM AUDIT (zero sorryAx, zero Classical.choice, zero Lean.ofReduceBool!)
@@ -608,12 +639,14 @@ theorem rothaus_s3_uniform_all_a_lsi_floor :
 #print axioms two_exp_barta_amgm
 #print axioms su2_d4_axial_beats_2p969x_szz
 #print axioms su2_d4_lsi_breaks_sharp_4d_be_wall
+#print axioms su2_d4_lsi_single_interval_rational_cert
 #print axioms cert_SU10_d4_axial
 #print axioms cert_SO3_d4_axial
 #print axioms cert_Sp4_d4_axial
 #print axioms cert_Sp100_d4_axial
 #print axioms su_N_monotonicity_a_coef
 #print axioms sum_sq_le_sq_sum
+#print axioms rothaus_all_n_ge_3_crossover
 #print axioms rothaus_s3_uniform_all_a_lsi_floor
 
 end YmSzzBreakthrough

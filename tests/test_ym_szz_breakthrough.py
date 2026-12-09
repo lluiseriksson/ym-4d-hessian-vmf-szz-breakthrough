@@ -203,17 +203,20 @@ def test_exact_q_all_17_semisimple_sd_certificates():
 # ---------------------------------------------------------------------------
 
 def test_rothaus_s3_floor_exact_q():
-    """Verify exact-Q arithmetic for Theorem 3.4(c) (S^3 LSI floor >= 75/127) & SU(2) ratios."""
+    """Verify exact-Q arithmetic for Theorem 3.4(c) (S^n floor >= n/(n+2) for n>=3, 3/5 on S^3) & SU(2)."""
     master = _load_master()
-    s3 = master["certificates"]["cert4_analytic_barta_rothaus_all_a"]["S^3"]
-    assert s3["passed"] is True
-    assert Fraction(s3["c_n_exact"]) == Fraction(9, 100)
-    assert Fraction(s3["a_cross_exact"]) == Fraction(50, 9)
-    # Exact Rothaus bound on S^3: C_LSI <= 2/3 + 68/25 = 254/75 => rho_LSI >= 75/127
-    C_exact = Fraction(2, 3) + Fraction(68, 25)
-    assert C_exact == Fraction(254, 75)
-    assert Fraction(2, 1) / C_exact == Fraction(75, 127)
-    assert abs(s3["rho_LSI_uniform_lower"] - float(Fraction(75, 127))) < 1e-6
+    for n in [3, 4, 5]:
+        sn = master["certificates"]["cert4_analytic_barta_rothaus_all_a"][f"S^{n}"]
+        assert sn["passed"] is True
+        assert sn["exact_floor_rational"] == f"{n}/{n+2}"
+        assert abs(sn["rho_LSI_uniform_lower"] - float(Fraction(n, n + 2))) < 1e-6
+    # Verify single-interval zero-mpmath SU(2) 4D LSI rational certificates (0.033 unfix, 0.039 axial)
+    for N_nb, beta in [(18, Fraction(33, 1000)), (14, Fraction(39, 1000))]:
+        assert beta > Fraction(1, 32)
+        a = 24 * beta
+        rho_lo = Fraction(1, 2) * (3 + 2 * a) / (2 + 2 * a) * (2 - a)
+        gamma_sq = (N_nb * 2 * beta) ** 2 * Fraction(1, 2) / rho_lo
+        assert gamma_sq < 1
     # SU(2) 4D ratios: unfixed 4*sqrt(3)/3 > 2.309, axial 12*sqrt(3)/7 > 2.969
     assert Fraction(16, 3) > Fraction(2309, 1000) ** 2
     assert Fraction(432, 49) > Fraction(2969, 1000) ** 2
@@ -283,4 +286,4 @@ def test_lean_artifact_zero_sorry_init_only():
         assert forbidden not in no_comments, f"Forbidden token {forbidden!r} found in Lean file"
     assert re.search(r"(?m)^\s*axiom\b", no_comments) is None, "Custom axiom found in Lean file"
     theorems = re.findall(r"(?m)^\s*theorem\s+([A-Za-z0-9_']+)", no_comments)
-    assert len(theorems) == 52, f"Expected 52 Lean theorems, found {len(theorems)}"
+    assert len(theorems) == 54, f"Expected 54 Lean theorems, found {len(theorems)}"

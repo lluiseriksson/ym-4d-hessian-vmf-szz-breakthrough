@@ -389,6 +389,7 @@
         "a_cross_exact": "18/5",
         "C_LSI_uniform_upper": 6.683282,
         "rho_LSI_uniform_lower": 0.299254,
+        "exact_floor_rational": null,
         "passed": true
       },
       "S^2": {
@@ -397,30 +398,34 @@
         "a_cross_exact": "32/7",
         "C_LSI_uniform_upper": 4.13809,
         "rho_LSI_uniform_lower": 0.483315,
+        "exact_floor_rational": null,
         "passed": true
       },
       "S^3": {
         "n": 3,
         "c_n_exact": "9/100",
         "a_cross_exact": "50/9",
-        "C_LSI_uniform_upper": 3.386667,
-        "rho_LSI_uniform_lower": 0.590551,
+        "C_LSI_uniform_upper": 3.333333,
+        "rho_LSI_uniform_lower": 0.6,
+        "exact_floor_rational": "3/5",
         "passed": true
       },
       "S^4": {
         "n": 4,
         "c_n_exact": "11/144",
         "a_cross_exact": "72/11",
-        "C_LSI_uniform_upper": 3.111111,
-        "rho_LSI_uniform_lower": 0.642857,
+        "C_LSI_uniform_upper": 3.0,
+        "rho_LSI_uniform_lower": 0.666667,
+        "exact_floor_rational": "4/6",
         "passed": true
       },
       "S^5": {
         "n": 5,
         "c_n_exact": "13/196",
         "a_cross_exact": "98/13",
-        "C_LSI_uniform_upper": 2.930612,
-        "rho_LSI_uniform_lower": 0.682451,
+        "C_LSI_uniform_upper": 2.8,
+        "rho_LSI_uniform_lower": 0.714286,
+        "exact_floor_rational": "5/7",
         "passed": true
       }
     }

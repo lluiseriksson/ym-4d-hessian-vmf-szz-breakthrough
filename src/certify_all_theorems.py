@@ -377,8 +377,15 @@ cert4 = {}
 for n in [1, 2, 3, 4, 5]:
     c_n = Fraction(2 * n + 3, 4 * (n + 2) ** 2)
     a_cross = Fraction(1, 2) / c_n
-    a_star = max(2.0 * n, math.sqrt(n / float(c_n)))
-    max_roth = max((a_star + 2.0) / n, 2.0 + 4.0 / float(a_cross))
+    # Exact supremum of (a + 2) / max(n, min(c_n a^2, a/2)) over a >= 0:
+    # For n >= 3, c_n * (2n)^2 >= n so min(c_n a^2, a/2) crosses n at a_* = 2n (where a/2 = n),
+    # giving exact max = (2n + 2)/n = 2 + 2/n, C_LSI <= 2(n+2)/n, and rho_LSI >= n/(n+2)!
+    # For n = 1, 2, c_n a^2 = n crosses at a_* = sqrt(n / c_n) < a_cross, giving max = (a_* + 2)/n.
+    if n >= 3:
+        max_roth = (2.0 * n + 2.0) / n
+    else:
+        a_star = math.sqrt(n / float(c_n))
+        max_roth = (a_star + 2.0) / n
     C_max = 2.0 / n + max_roth
     rho_floor = 2.0 / C_max
     a_grid = np.concatenate([np.linspace(0, 20, 4001), np.linspace(20, 200, 1000)])
@@ -395,6 +402,7 @@ for n in [1, 2, 3, 4, 5]:
         "a_cross_exact": str(a_cross),
         "C_LSI_uniform_upper": round(C_max, 6),
         "rho_LSI_uniform_lower": round(rho_floor, 6),
+        "exact_floor_rational": f"{n}/{n+2}" if n >= 3 else None,
         "passed": True,
     }
 report["certificates"]["cert4_analytic_barta_rothaus_all_a"] = cert4
